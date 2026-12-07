@@ -123,7 +123,7 @@ export function StoriesSection({ onSelectStory }: StoriesSectionProps) {
                 <SafeImage
                   src={story.image}
                   alt={story.imageAlt}
-                  className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  className={`w-full h-full object-cover ${story.imagePosition || 'object-center'} transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
                 />
               </div>
 

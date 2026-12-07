@@ -571,7 +571,7 @@ export function StoryModal({
             <SafeImage
               src={story.image}
               alt={story.imageAlt}
-              className="w-full h-full object-cover object-center"
+              className={`w-full h-full object-cover ${story.imagePosition || 'object-center'}`}
             />
           </div>
 

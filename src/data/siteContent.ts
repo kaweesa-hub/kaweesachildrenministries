@@ -24,6 +24,7 @@ export interface StoryItem {
   programSupported: string;
   image: string;
   imageAlt: string;
+  imagePosition?: string;
   tall: boolean;
 }
 
@@ -254,8 +255,9 @@ export const STORIES: StoryItem[] = [
       'To protect children’s privacy and dignity, real personal stories and field photographs are published only after explicit caregiver consent and safeguarding review.',
     ],
     programSupported: 'Education & Schooling',
-    image: '/assets/extracted/story_amina.jpg',
-    imageAlt: 'Child celebrating hope and education (illustrative photo pending consented field uploads)',
+    image: '/assets/aistudio/image_bd041633.png',
+    imageAlt: 'Smiling young boy in a blue primary school shirt reading Education Is Light outdoors in Wakiso District',
+    imagePosition: 'object-[50%_24%]',
     tall: true,
   },
   {
@@ -271,8 +273,9 @@ export const STORIES: StoryItem[] = [
       'Verified outreach updates are shared transparently with supporters while upholding strict child safeguarding standards.',
     ],
     programSupported: 'Safe Shelter',
-    image: '/assets/extracted/story_luis.jpg',
-    imageAlt: 'Smiling young boy outdoors (illustrative photo pending consented field uploads)',
+    image: '/assets/aistudio/image_4c1b5530.png',
+    imageAlt: 'Young child sitting on the grass enjoying a warm plate of rice during a community meal outreach',
+    imagePosition: 'object-[50%_26%]',
     tall: false,
   },
   {
@@ -288,8 +291,9 @@ export const STORIES: StoryItem[] = [
       'Supporters may contact our founder directly to learn about current household needs and verified outreach updates.',
     ],
     programSupported: 'Elderly Mothers & Disability Care',
-    image: '/assets/extracted/story_nari.jpg',
-    imageAlt: 'Children smiling together beside a sunlit wall (illustrative photo pending consented field uploads)',
+    image: '/assets/aistudio/image_294b6d47.png',
+    imageAlt: 'Two young children holding newly received warm grey and pink blankets during a ministry care distribution',
+    imagePosition: 'object-[50%_32%]',
     tall: true,
   },
   {
@@ -305,8 +309,9 @@ export const STORIES: StoryItem[] = [
       'Every life is made in the image of God and deserves dignity, safety, and compassionate support.',
     ],
     programSupported: 'Medicine & Healthcare',
-    image: '/assets/extracted/story_kofi.jpg',
-    imageAlt: 'Young child participating in joyful community fellowship (illustrative photo pending consented field uploads)',
+    image: '/assets/aistudio/image_c3eef1a6.png',
+    imageAlt: 'Young girl tenderly holding a baby sibling outdoors in Wakiso District, Uganda',
+    imagePosition: 'object-[50%_20%]',
     tall: false,
   },
 ];
