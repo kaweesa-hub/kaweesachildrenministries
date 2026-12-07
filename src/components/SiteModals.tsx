@@ -23,6 +23,7 @@ import {
   PROGRAMS,
   PROJECTS_2027,
   REGISTRATION_INFO,
+  SOCIAL_LINKS,
   URGENT_NEEDS,
   type ProgramItem,
   type StoryItem,
@@ -740,6 +741,20 @@ export function ContactModal({
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-[#666666] shrink-0" aria-hidden="true" />
               <span>{MINISTRY_CONTACT.hours}</span>
+            </div>
+            <div className="pt-1.5 border-t border-black/5 flex flex-wrap items-center gap-2">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-[#111111] border border-black/10 hover:bg-[#EFEFEF] transition-colors"
+                >
+                  {social.label}
+                  <ExternalLink className="w-2.5 h-2.5 text-[#666666]" aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
 

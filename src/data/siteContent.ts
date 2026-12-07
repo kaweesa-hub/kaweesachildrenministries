@@ -81,9 +81,37 @@ export const MINISTRY_CONTACT = {
   name: 'Kaweesa Children’s Ministries',
   founder: 'Kaweesa Medard',
   location: 'Wakiso District, Uganda',
-  email: 'kaweesamedard@gmail.com',
+  email: 'kaweesaministries@gmail.com',
   hours: 'Monday – Saturday · 8:00 AM – 6:00 PM EAT',
 };
+
+export interface SocialLinkItem {
+  id: 'instagram' | 'facebook' | 'threads';
+  label: string;
+  handle: string;
+  url: string;
+}
+
+export const SOCIAL_LINKS: SocialLinkItem[] = [
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@kaweesamedard',
+    url: 'https://www.instagram.com/kaweesamedard?knvt=MzVpdnlnczFybWs1&utm_source=qr',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    handle: 'Kaweesa Children’s Ministries',
+    url: 'https://www.facebook.com/share/1CgvxV4CyP/?mibextid=wwXIfr',
+  },
+  {
+    id: 'threads',
+    label: 'Threads',
+    handle: '@kaweesamedard',
+    url: 'https://www.threads.com/@kaweesamedard?igshid=NTc4MTIwNjQ2YQ==',
+  },
+];
 
 export const DONATION_CHANNELS = {
   paypalDisplay: 'paypal.me/Fiona202283',
@@ -544,8 +572,18 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: 'Donate', href: '#donate-modal' },
       { label: 'Contact Us', href: '#contact-us' },
-      { label: 'Facebook', href: '#social-facebook' },
-      { label: 'Instagram', href: '#social-instagram' },
+      {
+        label: 'Instagram',
+        href: 'https://www.instagram.com/kaweesamedard?knvt=MzVpdnlnczFybWs1&utm_source=qr',
+      },
+      {
+        label: 'Facebook',
+        href: 'https://www.facebook.com/share/1CgvxV4CyP/?mibextid=wwXIfr',
+      },
+      {
+        label: 'Threads',
+        href: 'https://www.threads.com/@kaweesamedard?igshid=NTc4MTIwNjQ2YQ==',
+      },
     ],
   },
 ];

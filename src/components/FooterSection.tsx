@@ -5,6 +5,7 @@ import {
   FOOTER_COLUMNS,
   MINISTRY_CONTACT,
   MINISTRY_LOGO,
+  SOCIAL_LINKS,
 } from '../data/siteContent';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -166,7 +167,7 @@ export function FooterSection({
                 </div>
               </div>
 
-              <div className="mt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <button
                   type="button"
                   onClick={onContactClick}
@@ -174,6 +175,41 @@ export function FooterSection({
                 >
                   {t.footer.sendMessage}
                 </button>
+              </div>
+
+              {/* Verified Social Media Links */}
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Follow Kaweesa Children’s Ministries on ${social.label}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white/75 hover:bg-white px-3 py-1.5 text-[11.5px] font-semibold text-[#141414] border border-black/10 transition-colors"
+                  >
+                    {social.id === 'instagram' && (
+                      <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                      </svg>
+                    )}
+                    {social.id === 'facebook' && (
+                      <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor" aria-hidden="true">
+                        <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3z" />
+                      </svg>
+                    )}
+                    {social.id === 'threads' && (
+                      <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M19 12a7 7 0 1 0-3.2 5.9" />
+                        <path d="M15.5 11.5c0-2-1.4-3.3-3.5-3.3-2 0-3.4 1.2-3.4 2.8 0 1.7 1.3 2.7 3.2 2.7 2.2 0 3.7-1.1 3.7-3.4 0-3.3-2.3-5.3-5.6-5.3" />
+                        <path d="M15.5 10.8c0 2.5.8 3.7 2 3.7 1.1 0 1.8-1 1.8-2.6" />
+                      </svg>
+                    )}
+                    <span>{social.label}</span>
+                  </a>
+                ))}
               </div>
             </div>
 
@@ -237,20 +273,35 @@ export function FooterSection({
                   {t.footer.columns[colIdx] || col.heading}
                 </h3>
                 <ul className="space-y-2.5">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleFooterNav(link.label, link.href);
-                        }}
-                        className="text-[12px] font-medium text-[#1B1724] hover:text-black hover:underline underline-offset-4 transition-colors"
-                      >
-                        {t.footer.links[link.label] || link.label}
-                      </a>
-                    </li>
-                  ))}
+                  {col.links.map((link) => {
+                    const isExternal = link.href.startsWith('http');
+                    return (
+                      <li key={link.label}>
+                        {isExternal ? (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[12px] font-medium text-[#1B1724] hover:text-black hover:underline underline-offset-4 transition-colors"
+                          >
+                            {t.footer.links[link.label] || link.label}
+                            <ExternalLink className="w-3 h-3 opacity-60" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <a
+                            href={link.href}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleFooterNav(link.label, link.href);
+                            }}
+                            className="text-[12px] font-medium text-[#1B1724] hover:text-black hover:underline underline-offset-4 transition-colors"
+                          >
+                            {t.footer.links[link.label] || link.label}
+                          </a>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

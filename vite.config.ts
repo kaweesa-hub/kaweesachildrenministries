@@ -115,7 +115,7 @@ export default defineConfig(() => {
               )
               .replace(
                 /<noscript>[\s\S]*?<\/noscript>/,
-                `<noscript><main><h1>${safeTitle}</h1><p>${safeDesc}</p><p><a href="/">Kaweesa Children’s Ministries Home</a> · Wakiso District, Uganda · URSB Reg. No. 80034726846345 · Contact: kaweesamedard@gmail.com</p></main></noscript>`,
+                `<noscript><main><h1>${safeTitle}</h1><p>${safeDesc}</p><p><a href="/">Kaweesa Children’s Ministries Home</a> · Wakiso District, Uganda · URSB Reg. No. 80034726846345 · Contact: kaweesaministries@gmail.com</p></main></noscript>`,
               );
 
             fs.writeFileSync(path.join(distDir, `${slug}.html`), pageHtml, 'utf-8');
