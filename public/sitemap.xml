@@ -1,16 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://www.kaweesachildrenministries.org/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_5a5d40cd.png</image:loc>
+      <image:title>Smiling young girl in Wakiso District, Uganda — Kaweesa Children’s Ministries</image:title>
+      <image:caption>Joyful child waving during community outreach in Wakiso District, Uganda.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/og-share-card.jpg</image:loc>
+      <image:title>Kaweesa Children’s Ministries — Uganda Children’s Charity</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.kaweesachildrenministries.org/about</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_bb0d110c.png</image:loc>
+      <image:title>Humanity In Action — Children with Kaweesa Children’s Ministries</image:title>
+      <image:caption>Children smiling behind the Kaweesa Children’s Ministries Humanity In Action frame in Wakiso District, Uganda.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_ccbc4f0c.png</image:loc>
+      <image:title>Child holding new school exercise books and hygiene supplies</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_5a0164e8.png</image:loc>
+      <image:title>Two joyful young girls smiling outdoors in Wakiso District</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.kaweesachildrenministries.org/mission</loc>
@@ -23,6 +48,26 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_35a40e99.png</image:loc>
+      <image:title>Education &amp; Schooling — Children receiving notebooks and stationery</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_21d1d9a2.png</image:loc>
+      <image:title>Food &amp; Daily Meals — Boy enjoying egg, bread, and porridge</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_e51f4043.png</image:loc>
+      <image:title>Safe Shelter — Child outdoors in Wakiso District, Uganda</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_806e3a1e.png</image:loc>
+      <image:title>Elderly Mothers &amp; Disability Care — Elderly mother in Wakiso District</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_a0956356.png</image:loc>
+      <image:title>Faith &amp; Hope — Young woman holding handwritten HOPE sign</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.kaweesachildrenministries.org/projects-2027</loc>
@@ -35,6 +80,22 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_bd041633.png</image:loc>
+      <image:title>Supporting Orphaned Children — Boy in primary school uniform</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_4c1b5530.png</image:loc>
+      <image:title>Reaching Street-Connected Youth — Child enjoying warm meal</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_294b6d47.png</image:loc>
+      <image:title>Standing With Elderly Mothers — Children holding warm blankets</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_c3eef1a6.png</image:loc>
+      <image:title>Inclusive Care &amp; Disability Support — Girl holding baby sibling</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.kaweesachildrenministries.org/impact</loc>
@@ -47,6 +108,10 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.kaweesachildrenministries.org/assets/aistudio/image_d00bce6f.png</image:loc>
+      <image:title>URSB Certificate of Incorporation — Kaweesa Children’s Ministry Limited (80034726846345)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.kaweesachildrenministries.org/urgent-needs</loc>
