@@ -490,7 +490,7 @@ export function ProgramModal({
             <SafeImage
               src={program.image}
               alt={program.imageAlt}
-              className="w-full h-full object-cover object-center"
+              className={`w-full h-full object-cover ${program.imagePosition || 'object-center'}`}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
             <div className="absolute bottom-5 left-6 right-6">

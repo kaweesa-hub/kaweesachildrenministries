@@ -30,7 +30,7 @@ function ProgramCard({
       <SafeImage
         src={program.image}
         alt={program.imageAlt}
-        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        className={`absolute inset-0 w-full h-full object-cover ${program.imagePosition || 'object-center'} transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
       />
 
       {/* Top Scrim for Title Contrast */}

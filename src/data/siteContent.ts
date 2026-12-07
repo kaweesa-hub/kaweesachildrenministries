@@ -8,6 +8,7 @@ export interface ProgramItem {
   focusArea: string;
   image: string;
   imageAlt: string;
+  imagePosition?: string;
   featured: boolean;
   row: 1 | 2;
   showLearnMore: boolean;
@@ -131,8 +132,9 @@ export const PROGRAMS: ProgramItem[] = [
       'Ongoing mentorship from local Christian educators and caregivers',
     ],
     focusArea: 'Wakiso District, Uganda · Education Support',
-    image: '/src/assets/images/program_education_support_1796637947684.jpg',
-    imageAlt: 'Child studying happily in a classroom with notebooks and pencils',
+    image: '/assets/aistudio/image_35a40e99.png',
+    imageAlt: 'Children in Wakiso District holding stacks of school exercise books, stationery, and care packages',
+    imagePosition: 'object-[50%_28%]',
     featured: true,
     row: 1,
     showLearnMore: true,
@@ -150,8 +152,8 @@ export const PROGRAMS: ProgramItem[] = [
       'Clean water and practical household nutrition support',
     ],
     focusArea: 'Wakiso District, Uganda · Hunger Relief',
-    image: '/src/assets/images/program_nutrition_1796637948345.jpg',
-    imageAlt: 'Fresh vegetables and leafy greens held in a woven basket',
+    image: '/assets/aistudio/image_21d1d9a2.png',
+    imageAlt: 'Smiling young boy holding a boiled egg, bread, and a warm cup of porridge during a Food & Daily Meals outreach',
     featured: false,
     row: 1,
     showLearnMore: false,
@@ -169,8 +171,9 @@ export const PROGRAMS: ProgramItem[] = [
       'Practical shelter improvements for elderly mothers raising orphans',
     ],
     focusArea: 'Wakiso District, Uganda · Safe Housing',
-    image: '/src/assets/images/program_safe_housing_1796637949018.jpg',
-    imageAlt: 'Children smiling comfortably together inside a bright, safe home',
+    image: '/assets/aistudio/image_e51f4043.png',
+    imageAlt: 'Young child gently cradling a puppy outdoors in Wakiso District, Uganda',
+    imagePosition: 'object-[50%_22%]',
     featured: false,
     row: 1,
     showLearnMore: false,
@@ -208,8 +211,9 @@ export const PROGRAMS: ProgramItem[] = [
       'Consistent prayerful encouragement and neighborly solidarity',
     ],
     focusArea: 'Wakiso District, Uganda · Vulnerable Care',
-    image: '/src/assets/images/program_creative_arts_1796637949988.jpg',
-    imageAlt: 'Children creating colorful art projects together at a classroom table',
+    image: '/assets/aistudio/image_806e3a1e.png',
+    imageAlt: 'Portrait of an elderly mother in a blue floral Gomesi dress and glasses in Wakiso District, Uganda',
+    imagePosition: 'object-[50%_26%]',
     featured: true,
     row: 2,
     showLearnMore: true,
@@ -227,8 +231,9 @@ export const PROGRAMS: ProgramItem[] = [
       'Prayerful community gatherings uniting children, caregivers, and neighbors',
     ],
     focusArea: 'Wakiso District, Uganda · Faith & Mentorship',
-    image: '/assets/extracted/program_dance.jpg',
-    imageAlt: 'Children enjoying joyful movement and fellowship together',
+    image: '/assets/aistudio/image_a0956356.png',
+    imageAlt: 'Smiling young woman holding a handwritten HOPE sign during ministry outreach in Wakiso District, Uganda',
+    imagePosition: 'object-[50%_26%]',
     featured: false,
     row: 2,
     showLearnMore: false,
