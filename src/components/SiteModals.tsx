@@ -15,6 +15,7 @@ import {
   Check,
   Building2,
   CreditCard,
+  MessageCircle,
 } from 'lucide-react';
 import {
   DONATION_CHANNELS,
@@ -25,6 +26,7 @@ import {
   REGISTRATION_INFO,
   SOCIAL_LINKS,
   URGENT_NEEDS,
+  buildWhatsAppUrl,
   type ProgramItem,
   type StoryItem,
 } from '../data/siteContent';
@@ -730,6 +732,17 @@ export function ContactModal({
               <Mail className="w-4 h-4 text-[#8C7AE6] shrink-0" aria-hidden="true" />
               <a href={`mailto:${MINISTRY_CONTACT.email}`} className="underline">
                 {MINISTRY_CONTACT.email}
+              </a>
+            </div>
+            <div className="flex items-center gap-2">
+              <MessageCircle className="w-4 h-4 text-[#115E3C] shrink-0" aria-hidden="true" />
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline tabular-nums"
+              >
+                WhatsApp: {MINISTRY_CONTACT.whatsappDisplay}
               </a>
             </div>
             <div className="flex items-center gap-2">

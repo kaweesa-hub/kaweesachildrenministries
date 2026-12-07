@@ -25,6 +25,7 @@ import type { ProgramItem, StoryItem } from './data/siteContent';
 import { getRouteByPath, normalizePathname } from './data/seoRoutes';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { SeoHead } from './components/SeoHead';
+import { WhatsAppWidget } from './components/WhatsAppWidget';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(() =>
@@ -166,6 +167,8 @@ export default function App() {
           onClose={() => setInfoTopic(null)}
           onDonateClick={() => openDonate()}
         />
+
+        <WhatsAppWidget />
       </div>
     </LanguageProvider>
   );

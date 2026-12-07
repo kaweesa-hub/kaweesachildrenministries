@@ -82,8 +82,50 @@ export const MINISTRY_CONTACT = {
   founder: 'Kaweesa Medard',
   location: 'Wakiso District, Uganda',
   email: 'kaweesaministries@gmail.com',
+  whatsappDisplay: '+256 772 477 774',
+  whatsappNumber: '256772477774',
   hours: 'Monday – Saturday · 8:00 AM – 6:00 PM EAT',
 };
+
+export interface WhatsAppTemplate {
+  id: string;
+  label: string;
+  message: string;
+}
+
+export const WHATSAPP_DEFAULT_MESSAGE =
+  'Hello Kaweesa Children’s Ministries! I visited kaweesachildrenministries.org and would love to connect about supporting vulnerable children, elderly mothers, and families in Wakiso District, Uganda.';
+
+export const WHATSAPP_TEMPLATES: WhatsAppTemplate[] = [
+  {
+    id: 'donate',
+    label: 'Donate & Support',
+    message:
+      'Hello Kaweesa Children’s Ministries! I would like to make a donation to help provide food, medicine, education, or safe shelter for vulnerable children in Wakiso District, Uganda. Please share how I can best help today.',
+  },
+  {
+    id: 'projects-2027',
+    label: '2027 Projects',
+    message:
+      'Hello Kaweesa Children’s Ministries! I read about your 2027 projects (expectant mothers alone in hospitals, elderly care, street children, and disabled children) and would love to partner with you.',
+  },
+  {
+    id: 'prayer',
+    label: 'Prayer & Updates',
+    message:
+      'Hello Kaweesa Children’s Ministries! I visited your website and would love to pray with your team and receive updates about your outreach in Wakiso District, Uganda.',
+  },
+  {
+    id: 'inquiry',
+    label: 'General Question',
+    message: WHATSAPP_DEFAULT_MESSAGE,
+  },
+];
+
+export function buildWhatsAppUrl(message: string = WHATSAPP_DEFAULT_MESSAGE): string {
+  const encoded = encodeURIComponent(message.trim() || WHATSAPP_DEFAULT_MESSAGE);
+  return `https://wa.me/${MINISTRY_CONTACT.whatsappNumber}?text=${encoded}`;
+}
 
 export interface SocialLinkItem {
   id: 'instagram' | 'facebook' | 'threads';
@@ -572,6 +614,10 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: 'Donate', href: '#donate-modal' },
       { label: 'Contact Us', href: '#contact-us' },
+      {
+        label: 'WhatsApp',
+        href: 'https://wa.me/256772477774?text=Hello%20Kaweesa%20Children%E2%80%99s%20Ministries!%20I%20visited%20kaweesachildrenministries.org%20and%20would%20love%20to%20connect%20about%20supporting%20vulnerable%20children%20in%20Wakiso%20District%2C%20Uganda.',
+      },
       {
         label: 'Instagram',
         href: 'https://www.instagram.com/kaweesamedard?knvt=MzVpdnlnczFybWs1&utm_source=qr',

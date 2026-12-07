@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react';
-import { Heart, CheckCircle2, MapPin, Mail, ExternalLink } from 'lucide-react';
+import { Heart, CheckCircle2, MapPin, Mail, ExternalLink, MessageCircle } from 'lucide-react';
 import {
   DONATION_CHANNELS,
   FOOTER_COLUMNS,
   MINISTRY_CONTACT,
   MINISTRY_LOGO,
   SOCIAL_LINKS,
+  buildWhatsAppUrl,
 } from '../data/siteContent';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -143,6 +144,17 @@ export function FooterSection({
                     className="hover:underline underline-offset-4"
                   >
                     {MINISTRY_CONTACT.email}
+                  </a>
+                </div>
+                <div className="flex items-center gap-2">
+                  <MessageCircle className="w-3.5 h-3.5 text-[#115E3C] shrink-0" aria-hidden="true" />
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline underline-offset-4 tabular-nums"
+                  >
+                    WhatsApp: {MINISTRY_CONTACT.whatsappDisplay}
                   </a>
                 </div>
                 <div className="text-[11.5px] text-[#43395A] tabular-nums pt-0.5">
