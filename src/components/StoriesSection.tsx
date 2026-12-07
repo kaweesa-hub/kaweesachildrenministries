@@ -2,15 +2,30 @@ import { useRef, useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { STORIES, type StoryItem } from '../data/siteContent';
 import { SafeImage } from './SafeImage';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface StoriesSectionProps {
   onSelectStory: (story: StoryItem) => void;
 }
 
 export function StoriesSection({ onSelectStory }: StoriesSectionProps) {
+  const { t } = useLanguage();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const localizedStories: StoryItem[] = STORIES.map((s) => {
+    const loc = t.stories.items[s.id];
+    if (!loc) return s;
+    return {
+      ...s,
+      name: loc.name,
+      category: loc.category,
+      summary: loc.summary,
+      fullStory: loc.fullStory,
+      programSupported: loc.programSupported,
+    };
+  });
 
   const updateScrollState = () => {
     const el = scrollRef.current;
@@ -45,17 +60,15 @@ export function StoriesSection({ onSelectStory }: StoriesSectionProps) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
             <span className="inline-block -rotate-[2.5deg] rounded-full bg-[#A899F4] px-3.5 py-1.5 font-display text-[11px] sm:text-[12px] font-semibold text-[#111111] tracking-[-0.01em] mb-4">
-              Stories of Hope
+              {t.stories.badge}
             </span>
 
             <h2 className="font-display text-[#111111] font-medium tracking-[-0.028em] leading-[1.12] text-[30px] sm:text-[40px] lg:text-[46px]">
-              Stories of Hope and Transformation
+              {t.stories.heading}
             </h2>
 
             <p className="mt-3.5 text-[#4A4A4A] text-[13px] sm:text-[14px] leading-[1.6] max-w-[465px]">
-              How compassionate Christian care transforms daily life in Wakiso District,
-              Uganda. Real personal stories and field photographs are shared only with full
-              caregiver consent and child safeguarding approval.
+              {t.stories.subtitle}
             </p>
           </div>
 
@@ -91,19 +104,19 @@ export function StoriesSection({ onSelectStory }: StoriesSectionProps) {
         </div>
       </div>
 
-      {/* Horizontal Scrollable Stories Strip (bleeds slightly right like reference) */}
+      {/* Horizontal Scrollable Stories Strip */}
       <div className="mt-10 sm:mt-12 max-w-[1200px] mx-auto pl-5 sm:pl-8 lg:pl-12">
         <div
           ref={scrollRef}
           onScroll={updateScrollState}
           className="flex items-start overflow-x-auto no-scrollbar snap-x snap-mandatory pr-5 sm:pr-8 lg:pr-12 pb-4"
         >
-          {STORIES.map((story, idx) => (
+          {localizedStories.map((story, idx) => (
             <article
               key={story.id}
               className={`snap-start shrink-0 w-[265px] sm:w-[295px] lg:w-[318px] flex flex-col ${
                 idx > 0 ? 'pl-6 sm:pl-7 border-l border-[#EAEAEA]' : ''
-              } ${idx < STORIES.length - 1 ? 'pr-6 sm:pr-7' : 'pr-2'}`}
+              } ${idx < localizedStories.length - 1 ? 'pr-6 sm:pr-7' : 'pr-2'}`}
             >
               <div
                 onClick={() => onSelectStory(story)}
@@ -115,7 +128,7 @@ export function StoriesSection({ onSelectStory }: StoriesSectionProps) {
                     onSelectStory(story);
                   }
                 }}
-                aria-label={`Read details about ${story.name}`}
+                aria-label={story.name}
                 className={`group overflow-hidden rounded-[16px] bg-[#F4F4F4] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] ${
                   story.tall ? 'aspect-[215/247]' : 'aspect-[215/147]'
                 }`}
@@ -140,7 +153,7 @@ export function StoriesSection({ onSelectStory }: StoriesSectionProps) {
                 onClick={() => onSelectStory(story)}
                 className="mt-4 inline-flex items-center gap-2 self-start text-[12px] font-semibold text-[#111111] hover:opacity-75 transition-opacity cursor-pointer py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-sm"
               >
-                <span>Read More</span>
+                <span>{t.stories.readMore}</span>
                 <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#111111] text-white">
                   <ArrowRight className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                 </span>

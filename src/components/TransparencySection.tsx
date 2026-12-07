@@ -16,12 +16,14 @@ import {
   FileText,
   MessageSquareQuote,
   Heart,
+  ChevronDown,
 } from 'lucide-react';
 import {
   MINISTRY_CONTACT,
   REGISTRATION_INFO,
   TRANSPARENCY_PILLARS,
 } from '../data/siteContent';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface TransparencySectionProps {
   onDonateClick: (defaultProgram?: string) => void;
@@ -56,7 +58,28 @@ export function TransparencySection({
   onContactClick,
   onViewCertificate,
 }: TransparencySectionProps) {
+  const { t } = useLanguage();
   const [copiedReg, setCopiedReg] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const faqItems = [
+    {
+      q: 'Is Kaweesa Children’s Ministries an officially registered charity in Uganda?',
+      a: `Yes. Kaweesa Children’s Ministries is legally incorporated in the Republic of Uganda as ${REGISTRATION_INFO.legalName}, a nonprofit company ${REGISTRATION_INFO.entityType}, registered on ${REGISTRATION_INFO.incorporationDate} under URSB Registration Number ${REGISTRATION_INFO.registrationNumber}.`,
+    },
+    {
+      q: 'Who does Kaweesa Children’s Ministries serve and where is it located?',
+      a: `Founded by ${MINISTRY_CONTACT.founder}, the ministry operates directly in ${MINISTRY_CONTACT.location}—serving vulnerable children, orphans, street children, elderly mothers, and people with disabilities with food, medicine, education, safe shelter, and Christian care.`,
+    },
+    {
+      q: 'How can I donate to Kaweesa Children’s Ministries?',
+      a: 'Supporters can give directly online via PayPal at paypal.me/Fiona202283 or by direct bank transfer to Equity Bank Uganda Ltd (Account Name: Kaweesa Medard, Account Number: 1011101249360, SWIFT Code: EQBLUGKA).',
+    },
+    {
+      q: 'What are Kaweesa Children’s Ministries’ 2027 outreach projects?',
+      a: 'Our 2027 projects focus on four vulnerable groups in Wakiso District: visiting pregnant mothers who have no one beside them in hospitals, visiting and caring for elderly people, reaching children living on the streets, and supporting children with disabilities.',
+    },
+  ];
 
   const handleCopyRegNumber = async () => {
     try {
@@ -64,11 +87,12 @@ export function TransparencySection({
       setCopiedReg(true);
       setTimeout(() => setCopiedReg(false), 2200);
     } catch {
-      // Fallback silently if clipboard permission is unavailable
       setCopiedReg(true);
       setTimeout(() => setCopiedReg(false), 2200);
     }
   };
+
+  const [cardPhotos, cardReports, cardTestimonials] = t.transparency.recordsCards;
 
   return (
     <section
@@ -80,18 +104,15 @@ export function TransparencySection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-[680px]">
             <span className="inline-block -rotate-[2deg] rounded-full bg-[#73EEC7] px-3.5 py-1.5 font-display text-[11px] sm:text-[12px] font-semibold text-[#111111] tracking-[-0.01em] mb-4">
-              Credibility &amp; Transparency
+              {t.transparency.badge}
             </span>
 
             <h2 className="font-display text-[#111111] font-medium tracking-[-0.028em] leading-[1.12] text-[30px] sm:text-[40px] lg:text-[46px] [text-wrap:balance]">
-              Accountable, Registered, and Honest Stewardship
+              {t.transparency.heading}
             </h2>
 
             <p className="mt-4 text-[#4A4A4A] text-[13.5px] sm:text-[15px] leading-[1.65] max-w-[600px]">
-              Trust is earned through openness. Below you will find who founded Kaweesa
-              Children’s Ministries, our official Uganda registration certificate, how we
-              safeguard children, how gifts are used, and how you can verify our work
-              directly.
+              {t.transparency.subtitle}
             </p>
           </div>
 
@@ -102,7 +123,7 @@ export function TransparencySection({
               className="inline-flex items-center justify-center gap-2 rounded-full border border-[#DCDCDC] bg-white px-5 py-2.5 min-h-[44px] text-[12.5px] font-medium text-[#111111] hover:bg-[#F7F7F7] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
             >
               <FileCheck2 className="w-4 h-4 text-[#55A583]" aria-hidden="true" />
-              Inspect Registration Certificate
+              {t.transparency.inspectCert}
             </button>
             <button
               type="button"
@@ -110,7 +131,7 @@ export function TransparencySection({
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0D0D0D] px-6 py-2.5 min-h-[44px] text-[12.5px] font-medium text-white hover:bg-[#262626] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0D0D0D]"
             >
               <Heart className="w-3.5 h-3.5 fill-white text-white" aria-hidden="true" />
-              Donate Now
+              {t.transparency.donateCta}
             </button>
           </div>
         </div>
@@ -122,7 +143,7 @@ export function TransparencySection({
             <div className="lg:col-span-6">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#145A40]">
                 <FileCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Officially Incorporated in the Republic of Uganda</span>
+                <span>{t.transparency.incorporatedTag}</span>
               </div>
 
               <h3 className="mt-3 font-display text-[22px] sm:text-[26px] font-medium tracking-[-0.02em] text-[#111111] leading-[1.2]">
@@ -130,18 +151,16 @@ export function TransparencySection({
               </h3>
 
               <p className="mt-2.5 text-[13.5px] leading-[1.65] text-[#454545]">
-                Incorporated with limited liability under Section 18(3) of the Companies Act
-                2012 as a nonprofit company{' '}
+                {t.transparency.incorporatedDescBefore}
                 <strong className="font-semibold text-[#111111]">
                   {REGISTRATION_INFO.entityType}
                 </strong>
-                . Registration details can be verified independently through the Uganda
-                Registration Services Bureau (URSB).
+                {t.transparency.incorporatedDescAfter}
               </p>
 
               <dl className="mt-6 divide-y divide-[#E4E4E4] border-t border-b border-[#E4E4E4] text-[13px]">
                 <div className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <dt className="text-[#666666]">Registration Number</dt>
+                  <dt className="text-[#666666]">{t.transparency.regNumberLabel}</dt>
                   <dd className="flex items-center gap-2 font-display font-semibold text-[#111111] tabular-nums">
                     <span>{REGISTRATION_INFO.registrationNumber}</span>
                     <button
@@ -153,12 +172,12 @@ export function TransparencySection({
                       {copiedReg ? (
                         <>
                           <Check className="w-3 h-3 text-[#145A40]" aria-hidden="true" />
-                          <span>Copied</span>
+                          <span>{t.transparency.copied}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-3 h-3" aria-hidden="true" />
-                          <span>Copy</span>
+                          <span>{t.transparency.copy}</span>
                         </>
                       )}
                     </button>
@@ -166,21 +185,21 @@ export function TransparencySection({
                 </div>
 
                 <div className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <dt className="text-[#666666]">Date of Incorporation</dt>
+                  <dt className="text-[#666666]">{t.transparency.dateLabel}</dt>
                   <dd className="font-medium text-[#111111] tabular-nums">
                     {REGISTRATION_INFO.incorporationDate}
                   </dd>
                 </div>
 
                 <div className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <dt className="text-[#666666]">Issuing Authority</dt>
+                  <dt className="text-[#666666]">{t.transparency.authorityLabel}</dt>
                   <dd className="font-medium text-[#111111]">
                     {REGISTRATION_INFO.issuingAuthority}
                   </dd>
                 </div>
 
                 <div className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <dt className="text-[#666666]">Founder &amp; Ministry Base</dt>
+                  <dt className="text-[#666666]">{t.transparency.founderBaseLabel}</dt>
                   <dd className="font-medium text-[#111111]">
                     {MINISTRY_CONTACT.founder} · {MINISTRY_CONTACT.location}
                   </dd>
@@ -204,92 +223,96 @@ export function TransparencySection({
                   />
                   <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#0D0D0D]/90 px-3.5 py-1.5 text-[11.5px] font-medium text-white shadow-sm group-hover:bg-[#0D0D0D] transition-colors">
                     <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>View Full Certificate</span>
+                    <span>{t.transparency.viewFullCert}</span>
                   </div>
                 </button>
                 <p className="mt-2.5 text-[11.5px] text-[#5F5F5F] px-1">
-                  Certificate of Incorporation issued by Uganda Registration Services Bureau
-                  (URSB), Kampala, on 14 December 2023.
+                  {t.transparency.certCaption}
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 8 Core Transparency & Accountability Pillars (Hairline Grid matching site motif) */}
+        {/* 8 Core Transparency & Accountability Pillars */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#E6E6E6]">
-          {TRANSPARENCY_PILLARS.map((pillar, index) => (
-            <div
-              key={pillar.id}
-              className="p-6 sm:p-8 border-r border-b border-[#E6E6E6] bg-white flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-3.5">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F7F7F7]">
-                    <PillarIcon id={pillar.id} />
-                  </span>
-                  <span className="font-display text-[11px] font-semibold text-[#8A8A8A] tabular-nums">
-                    0{index + 1}
-                  </span>
+          {TRANSPARENCY_PILLARS.map((pillar, index) => {
+            const loc = t.transparency.pillars[pillar.id];
+            const title = loc?.title || pillar.title;
+            const body = loc?.body || pillar.body;
+            const bullets = loc?.bulletPoints || pillar.bulletPoints;
+
+            return (
+              <div
+                key={pillar.id}
+                className="p-6 sm:p-8 border-r border-b border-[#E6E6E6] bg-white flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-3.5">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F7F7F7]">
+                      <PillarIcon id={pillar.id} />
+                    </span>
+                    <span className="font-display text-[11px] font-semibold text-[#8A8A8A] tabular-nums">
+                      0{index + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-[18px] sm:text-[20px] font-medium tracking-[-0.02em] text-[#111111]">
+                    {title}
+                  </h3>
+
+                  <p className="mt-2.5 text-[13.5px] leading-[1.68] text-[#454545]">
+                    {body}
+                  </p>
+
+                  {bullets && (
+                    <ul className="mt-3.5 space-y-2 text-[13px] text-[#333333]">
+                      {bullets.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2.5">
+                          <span
+                            className="mt-2 h-1.5 w-1.5 rounded-full bg-[#111111] shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="leading-[1.55]">{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
-                <h3 className="font-display text-[18px] sm:text-[20px] font-medium tracking-[-0.02em] text-[#111111]">
-                  {pillar.title}
-                </h3>
-
-                <p className="mt-2.5 text-[13.5px] leading-[1.68] text-[#454545]">
-                  {pillar.body}
-                </p>
-
-                {pillar.bulletPoints && (
-                  <ul className="mt-3.5 space-y-2 text-[13px] text-[#333333]">
-                    {pillar.bulletPoints.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5">
-                        <span
-                          className="mt-2 h-1.5 w-1.5 rounded-full bg-[#111111] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span className="leading-[1.55]">{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
+                {pillar.id === 'contact-transparency' && (
+                  <div className="mt-5 pt-4 border-t border-[#F0F0F0] flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={onContactClick}
+                      className="inline-flex items-center justify-center rounded-full bg-[#0D0D0D] px-5 py-2 min-h-[40px] text-[12px] font-medium text-white hover:bg-[#262626] transition-colors cursor-pointer"
+                    >
+                      {t.transparency.contactFounderPrefix} {MINISTRY_CONTACT.founder}
+                    </button>
+                    <a
+                      href={`mailto:${MINISTRY_CONTACT.email}`}
+                      className="text-[12.5px] font-medium text-[#111111] underline underline-offset-4 hover:opacity-75"
+                    >
+                      {MINISTRY_CONTACT.email}
+                    </a>
+                  </div>
                 )}
               </div>
-
-              {pillar.id === 'contact-transparency' && (
-                <div className="mt-5 pt-4 border-t border-[#F0F0F0] flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={onContactClick}
-                    className="inline-flex items-center justify-center rounded-full bg-[#0D0D0D] px-5 py-2 min-h-[40px] text-[12px] font-medium text-white hover:bg-[#262626] transition-colors cursor-pointer"
-                  >
-                    Contact {MINISTRY_CONTACT.founder}
-                  </button>
-                  <a
-                    href={`mailto:${MINISTRY_CONTACT.email}`}
-                    className="text-[12.5px] font-medium text-[#111111] underline underline-offset-4 hover:opacity-75"
-                  >
-                    {MINISTRY_CONTACT.email}
-                  </a>
-                </div>
-              )}
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Dedicated Verified Records & Community Documentation Spaces (No Fabricated Data) */}
+        {/* Dedicated Verified Records & Community Documentation Spaces */}
         <div className="mt-14 sm:mt-18">
           <div className="max-w-[640px]">
             <span className="inline-block -rotate-[2deg] rounded-full bg-[#F9D3EB] px-3.5 py-1.5 font-display text-[11px] sm:text-[12px] font-semibold text-[#111111] mb-3.5">
-              Verified Records &amp; Media
+              {t.transparency.recordsBadge}
             </span>
             <h3 className="font-display text-[24px] sm:text-[30px] font-medium tracking-[-0.025em] text-[#111111] leading-[1.18]">
-              Dedicated Space for Genuine Ministry Documentation
+              {t.transparency.recordsHeading}
             </h3>
             <p className="mt-2.5 text-[13.5px] leading-[1.65] text-[#4F4F4F]">
-              We never publish invented testimonials, fabricated financial figures, or
-              unverified statistics. The three spaces below are reserved strictly for
-              authentic, approved documentation from Wakiso District.
+              {t.transparency.recordsSubtitle}
             </p>
           </div>
 
@@ -301,25 +324,23 @@ export function TransparencySection({
                   <Camera className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div className="text-[11px] font-semibold text-[#666666]">
-                  Safeguarding-Reviewed Gallery
+                  {cardPhotos.eyebrow}
                 </div>
                 <h4 className="mt-1 font-display text-[18px] font-medium text-[#111111]">
-                  Genuine Field Photographs
+                  {cardPhotos.title}
                 </h4>
                 <p className="mt-2.5 text-[13px] leading-[1.62] text-[#4A4A4A]">
-                  Reserved for authentic photographs of food outreach, school support,
-                  community visits, and fellowship in Wakiso District—published only after
-                  caregiver consent and child-safeguarding review.
+                  {cardPhotos.body}
                 </p>
               </div>
               <div className="mt-5 pt-4 border-t border-[#E6E6E6] flex items-center justify-between gap-2 text-[12px]">
-                <span className="text-[#555555]">Wakiso outreach photos featured</span>
+                <span className="text-[#555555]">{cardPhotos.note}</span>
                 <button
                   type="button"
                   onClick={onContactClick}
                   className="font-semibold text-[#111111] underline underline-offset-4 hover:opacity-75 cursor-pointer whitespace-nowrap"
                 >
-                  Request Updates
+                  {cardPhotos.cta}
                 </button>
               </div>
             </div>
@@ -331,25 +352,25 @@ export function TransparencySection({
                   <FileText className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div className="text-[11px] font-semibold text-[#666666]">
-                  Accountability Archive
+                  {cardReports.eyebrow}
                 </div>
                 <h4 className="mt-1 font-display text-[18px] font-medium text-[#111111]">
-                  Verified Impact &amp; Activity Reports
+                  {cardReports.title}
                 </h4>
                 <p className="mt-2.5 text-[13px] leading-[1.62] text-[#4A4A4A]">
-                  Space dedicated to verified ministry activity summaries, community
-                  distribution records, and financial accountability reports as they are
-                  compiled and formally reviewed—with zero estimated or invented figures.
+                  {cardReports.body}
                 </p>
               </div>
               <div className="mt-5 pt-4 border-t border-[#E6E6E6] flex items-center justify-between gap-2 text-[12px]">
-                <span className="text-[#555555]">URSB Reg. {REGISTRATION_INFO.registrationNumber}</span>
+                <span className="text-[#555555]">
+                  {cardReports.notePrefix} {REGISTRATION_INFO.registrationNumber}
+                </span>
                 <button
                   type="button"
                   onClick={onContactClick}
                   className="font-semibold text-[#111111] underline underline-offset-4 hover:opacity-75 cursor-pointer whitespace-nowrap"
                 >
-                  Inquire Directly
+                  {cardReports.cta}
                 </button>
               </div>
             </div>
@@ -361,28 +382,69 @@ export function TransparencySection({
                   <MessageSquareQuote className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div className="text-[11px] font-semibold text-[#666666]">
-                  Verified Voices Only
+                  {cardTestimonials.eyebrow}
                 </div>
                 <h4 className="mt-1 font-display text-[18px] font-medium text-[#111111]">
-                  Real Community &amp; Supporter Testimonials
+                  {cardTestimonials.title}
                 </h4>
                 <p className="mt-2.5 text-[13px] leading-[1.62] text-[#4A4A4A]">
-                  Reserved exclusively for genuine, verified reflections from real donors,
-                  local church partners, and community members in Wakiso District who have
-                  given explicit permission for their words to be shared.
+                  {cardTestimonials.body}
                 </p>
               </div>
               <div className="mt-5 pt-4 border-t border-[#E6E6E6] flex items-center justify-between gap-2 text-[12px]">
-                <span className="text-[#555555]">No placeholder reviews used</span>
+                <span className="text-[#555555]">{cardTestimonials.note}</span>
                 <button
                   type="button"
                   onClick={onContactClick}
                   className="font-semibold text-[#111111] underline underline-offset-4 hover:opacity-75 cursor-pointer whitespace-nowrap"
                 >
-                  Share a Reflection
+                  {cardTestimonials.cta}
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Frequently Asked Questions (1:1 aligned with FAQPage Schema.org JSON-LD) */}
+        <div id="faq" className="mt-14 sm:mt-18 pt-12 border-t border-[#EFEFEF] scroll-mt-10">
+          <div className="max-w-[640px]">
+            <span className="inline-block -rotate-[2deg] rounded-full bg-[#F3FF8A] px-3.5 py-1.5 font-display text-[11px] sm:text-[12px] font-semibold text-[#111111] mb-3.5">
+              Common Questions
+            </span>
+            <h3 className="font-display text-[24px] sm:text-[30px] font-medium tracking-[-0.025em] text-[#111111] leading-[1.18]">
+              Frequently Asked Questions
+            </h3>
+          </div>
+
+          <div className="mt-7 divide-y divide-[#E6E6E6] border-t border-b border-[#E6E6E6]">
+            {faqItems.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q} className="py-4 sm:py-5">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-sm py-1"
+                  >
+                    <h4 className="font-display text-[15.5px] sm:text-[17px] font-medium text-[#111111] leading-[1.35]">
+                      {item.q}
+                    </h4>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#555555] shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="mt-2.5 pr-8 text-[13.5px] leading-[1.68] text-[#4A4A4A] max-w-[820px]">
+                      {item.a}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

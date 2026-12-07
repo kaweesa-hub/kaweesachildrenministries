@@ -22,6 +22,8 @@ import {
   InfoModal,
 } from './components/SiteModals';
 import type { ProgramItem, StoryItem } from './data/siteContent';
+import { LanguageProvider } from './i18n/LanguageContext';
+import { SeoHead } from './components/SeoHead';
 
 export default function App() {
   const [donateOpen, setDonateOpen] = useState(false);
@@ -38,8 +40,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-[#111111] overflow-x-clip">
-      <main>
+    <LanguageProvider>
+      <SeoHead />
+      <div className="min-h-screen w-full bg-white text-[#111111] overflow-x-clip">
+        <main>
         <HeroSection
           onDonateClick={openDonate}
           onContactClick={() => setContactOpen(true)}
@@ -104,11 +108,12 @@ export default function App() {
         onDonateClick={() => openDonate()}
       />
 
-      <InfoModal
-        topic={infoTopic}
-        onClose={() => setInfoTopic(null)}
-        onDonateClick={() => openDonate()}
-      />
-    </div>
+        <InfoModal
+          topic={infoTopic}
+          onClose={() => setInfoTopic(null)}
+          onDonateClick={() => openDonate()}
+        />
+      </div>
+    </LanguageProvider>
   );
 }

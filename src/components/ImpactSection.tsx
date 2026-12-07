@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react';
 import { IMPACT_METRICS, type ImpactMetric } from '../data/siteContent';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ImpactSectionProps {
   onDiscoverImpactClick: () => void;
@@ -57,6 +58,8 @@ export function ImpactSection({
   onDiscoverImpactClick,
   onDonateClick,
 }: ImpactSectionProps) {
+  const { t } = useLanguage();
+
   return (
     <section
       id="our-impact"
@@ -67,16 +70,15 @@ export function ImpactSection({
           {/* Left Copy Column */}
           <div className="lg:col-span-5">
             <span className="inline-block -rotate-[2.5deg] rounded-full bg-[#73EEC7] px-3.5 py-1.5 font-display text-[11px] sm:text-[12px] font-semibold text-[#111111] tracking-[-0.01em] mb-4">
-              Our Impact
+              {t.impact.badge}
             </span>
 
             <h2 className="font-display text-[#111111] font-medium tracking-[-0.028em] leading-[1.12] text-[30px] sm:text-[38px] lg:text-[42px]">
-              Verified Impact. Real Lives.
+              {t.impact.heading}
             </h2>
 
             <p className="mt-4 text-[#4A4A4A] text-[13px] sm:text-[14px] leading-[1.62] max-w-[360px]">
-              We share only verified ministry facts from our ongoing work in Wakiso District,
-              Uganda—ensuring complete honesty and faithful stewardship for every donor.
+              {t.impact.subtitle}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -86,7 +88,7 @@ export function ImpactSection({
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0D0D0D] px-5 py-2.5 min-h-[42px] text-[12px] sm:text-[12.5px] font-medium text-white hover:bg-[#262626] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0D0D0D]"
               >
                 <Heart className="w-3.5 h-3.5 fill-white text-white" aria-hidden="true" />
-                Donate Now
+                {t.impact.donateCta}
               </button>
 
               <button
@@ -94,35 +96,38 @@ export function ImpactSection({
                 onClick={onDiscoverImpactClick}
                 className="inline-flex items-center justify-center rounded-full border border-[#DCDCDC] bg-white px-5 py-2.5 min-h-[42px] text-[12px] sm:text-[12.5px] font-medium text-[#111111] hover:bg-[#F7F7F7] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111]"
               >
-                Verified Stewardship
+                {t.impact.stewardshipCta}
               </button>
             </div>
           </div>
 
           {/* Right 2x2 Verified Ministry Cards */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            {IMPACT_METRICS.map((metric) => (
-              <div
-                key={metric.id}
-                className="rounded-[18px] bg-[#F7F7F7] p-6 sm:p-7 flex flex-col justify-between min-h-[162px] transition-colors hover:bg-[#F2F2F2]"
-              >
-                <div className="mb-3">
-                  <ImpactIcon type={metric.iconType} />
-                </div>
+            {IMPACT_METRICS.map((metric) => {
+              const loc = t.impact.metrics[metric.id];
+              return (
+                <div
+                  key={metric.id}
+                  className="rounded-[18px] bg-[#F7F7F7] p-6 sm:p-7 flex flex-col justify-between min-h-[162px] transition-colors hover:bg-[#F2F2F2]"
+                >
+                  <div className="mb-3">
+                    <ImpactIcon type={metric.iconType} />
+                  </div>
 
-                <div>
-                  <div className="font-display text-[30px] sm:text-[34px] font-medium tracking-[-0.03em] leading-none text-[#111111] tabular-nums">
-                    {metric.value}
+                  <div>
+                    <div className="font-display text-[30px] sm:text-[34px] font-medium tracking-[-0.03em] leading-none text-[#111111] tabular-nums">
+                      {loc?.value || metric.value}
+                    </div>
+                    <div className="mt-2 text-[13px] font-medium text-[#1F1F1F]">
+                      {loc?.label || metric.label}
+                    </div>
+                    <p className="mt-1 text-[11.5px] leading-[1.5] text-[#5A5A5A]">
+                      {loc?.detail || metric.detail}
+                    </p>
                   </div>
-                  <div className="mt-2 text-[13px] font-medium text-[#1F1F1F]">
-                    {metric.label}
-                  </div>
-                  <p className="mt-1 text-[11.5px] leading-[1.5] text-[#5A5A5A]">
-                    {metric.detail}
-                  </p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

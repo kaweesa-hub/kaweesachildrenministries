@@ -28,6 +28,7 @@ import {
   type StoryItem,
 } from '../data/siteContent';
 import { SafeImage } from './SafeImage';
+import { useLanguage } from '../i18n/LanguageContext';
 
 function ModalShell({
   open,
@@ -95,6 +96,7 @@ export function DonateModal({
   initialProgram?: string;
   onClose: () => void;
 }) {
+  const { t } = useLanguage();
   const [method, setMethod] = useState<'paypal' | 'bank'>('paypal');
   const [amount, setAmount] = useState<number>(50);
   const [customAmount, setCustomAmount] = useState('');
@@ -134,7 +136,7 @@ export function DonateModal({
   ].join('\n');
 
   return (
-    <ModalShell open={open} onClose={onClose} title="Donate to Kaweesa Children’s Ministries">
+    <ModalShell open={open} onClose={onClose} title={t.modals.donateTitle}>
       <div className="p-6 sm:p-8">
         <div className="flex items-center justify-between gap-3 pr-10">
           <img
@@ -151,12 +153,10 @@ export function DonateModal({
         </div>
 
         <h3 className="mt-3 font-display text-2xl sm:text-[26px] font-medium tracking-tight text-[#111111]">
-          Donate to Kaweesa Children’s Ministries
+          {t.modals.donateTitle}
         </h3>
         <p className="mt-1.5 text-xs sm:text-sm text-[#555555]">
-          Give securely via PayPal or direct bank transfer to support vulnerable children,
-          orphans, street children, elderly mothers, and people with disabilities in Wakiso
-          District, Uganda.
+          {t.modals.donateSubtitle}
         </p>
 
         {/* Payment Method Selector */}
@@ -171,7 +171,7 @@ export function DonateModal({
             }`}
           >
             <CreditCard className="w-3.5 h-3.5" aria-hidden="true" />
-            PayPal
+            {t.modals.paypalTab}
           </button>
           <button
             type="button"
@@ -183,14 +183,14 @@ export function DonateModal({
             }`}
           >
             <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-            Bank Transfer
+            {t.modals.bankTab}
           </button>
         </div>
 
         {/* Optional Gift Designation */}
         <div className="mt-4">
           <label htmlFor="program-select" className="block text-[11px] font-medium text-[#555555] mb-1">
-            Gift Designation (include in your payment note)
+            {t.modals.giftDesignation}
           </label>
           <select
             id="program-select"
@@ -198,22 +198,22 @@ export function DonateModal({
             onChange={(e) => setProgram(e.target.value)}
             className="w-full min-h-[42px] rounded-xl border border-[#E5E5E5] bg-white px-3 text-xs font-medium text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
           >
-            <option value="Where Most Needed">Where Most Needed</option>
-            <option value="Urgent Needs Fund">Urgent Needs Fund</option>
-            <option value="2027 Projects Fund">2027 Projects Fund</option>
+            <option value="Where Most Needed">{t.modals.whereMostNeeded}</option>
+            <option value="Urgent Needs Fund">{t.modals.urgentNeedsFund}</option>
+            <option value="2027 Projects Fund">{t.modals.projects2027Fund}</option>
             {PROJECTS_2027.map((proj) => (
               <option key={proj.id} value={`2027 Project: ${proj.title}`}>
-                2027: {proj.title}
+                2027: {t.projects2027.items[proj.id]?.title || proj.title}
               </option>
             ))}
             {URGENT_NEEDS.map((n) => (
               <option key={n.id} value={n.title}>
-                Urgent: {n.title}
+                {t.urgentNeeds.items[n.id]?.title || n.title}
               </option>
             ))}
             {PROGRAMS.map((p) => (
               <option key={p.id} value={p.title}>
-                {p.title}
+                {t.programs.items[p.id]?.title || p.title}
               </option>
             ))}
           </select>
@@ -247,13 +247,13 @@ export function DonateModal({
 
             <div className="mt-3">
               <label htmlFor="custom-amount" className="block text-[11px] font-medium text-[#555555] mb-1">
-                Or Enter Custom Amount (USD)
+                {t.modals.customAmountLabel}
               </label>
               <input
                 id="custom-amount"
                 type="number"
                 min={1}
-                placeholder="Any amount"
+                placeholder={t.modals.customAmountPlaceholder}
                 value={customAmount}
                 onChange={(e) => setCustomAmount(e.target.value)}
                 className="w-full min-h-[42px] rounded-xl border border-[#E5E5E5] px-3.5 text-sm text-[#111111] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
@@ -263,7 +263,9 @@ export function DonateModal({
             {/* Official PayPal Link Box */}
             <div className="mt-4 rounded-2xl bg-[#F7F7F7] p-4 flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="text-[11px] font-medium text-[#666666]">Official PayPal Link</div>
+                <div className="text-[11px] font-medium text-[#666666]">
+                  {t.modals.officialPaypalLabel}
+                </div>
                 <div className="font-display text-sm font-semibold text-[#111111] truncate">
                   {DONATION_CHANNELS.paypalDisplay}
                 </div>
@@ -276,12 +278,12 @@ export function DonateModal({
                 {copiedKey === 'paypal' ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-[#145A40]" aria-hidden="true" />
-                    <span>Copied</span>
+                    <span>{t.modals.copied}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Copy Link</span>
+                    <span>{t.modals.copyLink}</span>
                   </>
                 )}
               </button>
@@ -295,16 +297,17 @@ export function DonateModal({
             >
               <Heart className="w-4 h-4 fill-white text-white" aria-hidden="true" />
               <span>
-                Give via PayPal
+                {t.modals.giveViaPaypal}
                 {effectiveAmount > 0 ? ` ($${effectiveAmount})` : ''}
               </span>
               <ExternalLink className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
             </a>
 
             <p className="mt-3 text-[11.5px] text-[#555555] leading-relaxed text-center">
-              Opens <span className="font-medium text-[#111111]">{DONATION_CHANNELS.paypalDisplay}</span>{' '}
-              securely on PayPal. Mention <span className="font-medium text-[#111111]">“{program}”</span>{' '}
-              in your PayPal note.
+              {t.modals.paypalNotePrefix}{' '}
+              <span className="font-medium text-[#111111]">{DONATION_CHANNELS.paypalDisplay}</span>{' '}
+              {t.modals.paypalNoteMiddle} <span className="font-medium text-[#111111]">“{program}”</span>{' '}
+              {t.modals.paypalNoteSuffix}
             </p>
           </div>
         ) : (
@@ -313,7 +316,9 @@ export function DonateModal({
             <div className="rounded-2xl bg-[#F7F7F7] p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E5E5E5]">
                 <div>
-                  <div className="text-[11px] font-medium text-[#666666]">Direct Bank Transfer</div>
+                  <div className="text-[11px] font-medium text-[#666666]">
+                    {t.modals.directBankTransfer}
+                  </div>
                   <div className="font-display text-sm font-semibold text-[#111111]">
                     {DONATION_CHANNELS.bank.bankName}
                   </div>
@@ -326,12 +331,12 @@ export function DonateModal({
                   {copiedKey === 'bank-all' ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-[#145A40]" aria-hidden="true" />
-                      <span>All Copied</span>
+                      <span>{t.modals.allCopied}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Copy All</span>
+                      <span>{t.modals.copyAll}</span>
                     </>
                   )}
                 </button>
@@ -339,21 +344,21 @@ export function DonateModal({
 
               <dl className="divide-y divide-[#E7E7E7] text-xs sm:text-[13px]">
                 <div className="py-2.5 flex items-center justify-between gap-3">
-                  <dt className="text-[#666666]">Bank Name</dt>
+                  <dt className="text-[#666666]">{t.urgentNeeds.bankLabel}</dt>
                   <dd className="font-medium text-[#111111] text-right">
                     {DONATION_CHANNELS.bank.bankName}
                   </dd>
                 </div>
 
                 <div className="py-2.5 flex items-center justify-between gap-3">
-                  <dt className="text-[#666666]">Account Name</dt>
+                  <dt className="text-[#666666]">{t.urgentNeeds.accountNameLabel}</dt>
                   <dd className="font-medium text-[#111111] text-right">
                     {DONATION_CHANNELS.bank.accountName}
                   </dd>
                 </div>
 
                 <div className="py-2.5 flex items-center justify-between gap-3">
-                  <dt className="text-[#666666]">Account Number</dt>
+                  <dt className="text-[#666666]">{t.urgentNeeds.accountNoLabel}</dt>
                   <dd className="flex items-center gap-2 font-display font-semibold text-[#111111] tabular-nums">
                     <span>{DONATION_CHANNELS.bank.accountNumber}</span>
                     <button
@@ -372,7 +377,7 @@ export function DonateModal({
                 </div>
 
                 <div className="py-2.5 flex items-center justify-between gap-3">
-                  <dt className="text-[#666666]">SWIFT Code</dt>
+                  <dt className="text-[#666666]">{t.urgentNeeds.swiftLabel}</dt>
                   <dd className="flex items-center gap-2 font-display font-semibold text-[#111111] tabular-nums">
                     <span>{DONATION_CHANNELS.bank.swiftCode}</span>
                     <button
@@ -418,17 +423,19 @@ export function CertificateModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const { t } = useLanguage();
+
   return (
     <ModalShell
       open={open}
       onClose={onClose}
-      title="Official URSB Certificate of Incorporation"
+      title={t.transparency.inspectCert}
       maxWidthClass="max-w-3xl"
     >
       <div className="p-5 sm:p-7">
         <div className="flex items-center gap-2 text-xs font-semibold text-[#145A40]">
           <FileCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Uganda Registration Services Bureau (URSB) · Official Record</span>
+          <span>{t.modals.certRecord}</span>
         </div>
 
         <h3 className="mt-2 font-display text-xl sm:text-2xl font-medium tracking-tight text-[#111111]">
@@ -445,19 +452,19 @@ export function CertificateModal({
 
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div className="rounded-xl bg-[#F7F7F7] p-3.5">
-            <div className="text-[#666666]">Registration No.</div>
+            <div className="text-[#666666]">{t.modals.regNo}</div>
             <div className="mt-1 font-display font-semibold text-[#111111] tabular-nums">
               {REGISTRATION_INFO.registrationNumber}
             </div>
           </div>
           <div className="rounded-xl bg-[#F7F7F7] p-3.5">
-            <div className="text-[#666666]">Incorporated</div>
+            <div className="text-[#666666]">{t.modals.incorporated}</div>
             <div className="mt-1 font-display font-semibold text-[#111111]">
               {REGISTRATION_INFO.incorporationDate}
             </div>
           </div>
           <div className="rounded-xl bg-[#F7F7F7] p-3.5">
-            <div className="text-[#666666]">Legal Form</div>
+            <div className="text-[#666666]">{t.modals.legalForm}</div>
             <div className="mt-1 font-display font-semibold text-[#111111]">
               Limited By Guarantee
             </div>
@@ -477,11 +484,13 @@ export function ProgramModal({
   onClose: () => void;
   onDonateForProgram: (programTitle: string) => void;
 }) {
+  const { t } = useLanguage();
+
   return (
     <ModalShell
       open={Boolean(program)}
       onClose={onClose}
-      title={program?.title || 'Program Details'}
+      title={program?.title || t.programs.badge}
       maxWidthClass="max-w-xl"
     >
       {program && (
@@ -495,7 +504,7 @@ export function ProgramModal({
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
             <div className="absolute bottom-5 left-6 right-6">
               <span className="inline-block -rotate-2 rounded-full bg-[#F3FF8A] px-3 py-1 font-display text-[11px] font-semibold text-[#111111] mb-2">
-                Our Programs
+                {t.programs.badge}
               </span>
               <h3 className="font-display text-2xl sm:text-3xl font-medium text-white tracking-tight">
                 {program.title}
@@ -532,14 +541,14 @@ export function ProgramModal({
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0D0D0D] px-6 py-2.5 min-h-[42px] text-xs font-medium text-white hover:bg-[#262626] transition-colors cursor-pointer"
               >
                 <Heart className="w-3.5 h-3.5 fill-white text-white" aria-hidden="true" />
-                Support {program.title}
+                {t.modals.supportPrefix} {program.title}
               </button>
               <button
                 type="button"
                 onClick={onClose}
                 className="inline-flex items-center justify-center rounded-full border border-[#E5E5E5] px-5 py-2.5 min-h-[42px] text-xs font-medium text-[#111111] hover:bg-[#F7F7F7] transition-colors cursor-pointer"
               >
-                Close
+                {t.modals.close}
               </button>
             </div>
           </div>
@@ -558,11 +567,13 @@ export function StoryModal({
   onClose: () => void;
   onDonateForProgram: (programTitle: string) => void;
 }) {
+  const { t } = useLanguage();
+
   return (
     <ModalShell
       open={Boolean(story)}
       onClose={onClose}
-      title={story?.name || 'Community Care Overview'}
+      title={story?.name || t.stories.badge}
       maxWidthClass="max-w-xl"
     >
       {story && (
@@ -608,7 +619,9 @@ export function StoryModal({
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0D0D0D] px-6 py-2.5 min-h-[42px] text-xs font-medium text-white hover:bg-[#262626] transition-colors cursor-pointer"
               >
-                <span>Support {story.programSupported}</span>
+                <span>
+                  {t.modals.supportPrefix} {story.programSupported}
+                </span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -628,6 +641,7 @@ export function ContactModal({
   onClose: () => void;
   onDonateClick: () => void;
 }) {
+  const { t } = useLanguage();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState('General Inquiry');
@@ -645,15 +659,15 @@ export function ContactModal({
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      setError('Please enter your name.');
+      setError(t.modals.errName);
       return;
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Please enter a valid email address.');
+      setError(t.modals.errEmail);
       return;
     }
     if (!notes.trim()) {
-      setError('Please share how we can help or pray with you.');
+      setError(t.modals.errMessage);
       return;
     }
     setError('');
@@ -662,19 +676,19 @@ export function ContactModal({
   };
 
   return (
-    <ModalShell open={open} onClose={onClose} title="Contact Kaweesa Children’s Ministries">
+    <ModalShell open={open} onClose={onClose} title={t.modals.contactBadge}>
       {sent ? (
         <div className="p-7 sm:p-9 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#73EEC7]/35 text-[#0E5A42]">
             <CheckCircle2 className="w-7 h-7" />
           </div>
           <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-[#111111]">
-            Message Received
+            {t.modals.messageReceived}
           </h3>
           <p className="mt-3 text-sm text-[#4A4A4A] leading-relaxed max-w-sm mx-auto">
-            Thank you for reaching out to Founder {MINISTRY_CONTACT.founder} and Kaweesa
-            Children’s Ministries in Wakiso District, Uganda. We will reply to{' '}
-            <span className="font-medium text-[#111111]">{email}</span> as soon as possible.
+            {t.modals.messageThanksPrefix} {MINISTRY_CONTACT.founder}{' '}
+            {t.modals.messageThanksSuffix}{' '}
+            <span className="font-medium text-[#111111]">{email}</span>.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
@@ -682,7 +696,7 @@ export function ContactModal({
               onClick={onClose}
               className="rounded-full bg-[#0D0D0D] px-6 py-2.5 text-xs font-medium text-white hover:bg-[#262626] transition-colors cursor-pointer"
             >
-              Close
+              {t.modals.close}
             </button>
             <button
               type="button"
@@ -693,17 +707,17 @@ export function ContactModal({
               className="inline-flex items-center gap-1.5 rounded-full border border-[#DCDCDC] px-5 py-2.5 text-xs font-medium text-[#111111] hover:bg-[#F7F7F7] transition-colors cursor-pointer"
             >
               <Heart className="w-3.5 h-3.5" aria-hidden="true" />
-              Donate Now
+              {t.nav.donateNow}
             </button>
           </div>
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="p-6 sm:p-8">
           <span className="inline-block -rotate-2 rounded-full bg-[#C7BAE3] px-3.5 py-1 font-display text-[11px] font-semibold text-[#111111]">
-            Contact Us
+            {t.modals.contactBadge}
           </span>
           <h3 className="mt-3 font-display text-2xl font-medium tracking-tight text-[#111111]">
-            Connect With {MINISTRY_CONTACT.founder} &amp; Team
+            {t.modals.contactTitle} {MINISTRY_CONTACT.founder} &amp; Team
           </h3>
 
           <div className="mt-4 rounded-2xl bg-[#F7F7F7] p-4 space-y-2 text-xs text-[#333333]">
@@ -732,20 +746,20 @@ export function ContactModal({
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label htmlFor="contact-name" className="block text-[11px] font-medium text-[#555555] mb-1">
-                Your Name
+                {t.modals.yourName}
               </label>
               <input
                 id="contact-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Your full name"
+                placeholder={t.modals.yourNamePlaceholder}
                 className="w-full min-h-[42px] rounded-xl border border-[#E5E5E5] px-3.5 text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
               />
             </div>
             <div>
               <label htmlFor="contact-email" className="block text-[11px] font-medium text-[#555555] mb-1">
-                Your Email
+                {t.modals.yourEmail}
               </label>
               <input
                 id="contact-email"
@@ -760,7 +774,7 @@ export function ContactModal({
 
           <div className="mt-3">
             <label htmlFor="contact-topic" className="block text-[11px] font-medium text-[#555555] mb-1">
-              How Can We Connect?
+              {t.modals.howConnect}
             </label>
             <select
               id="contact-topic"
@@ -781,14 +795,14 @@ export function ContactModal({
 
           <div className="mt-3">
             <label htmlFor="contact-message" className="block text-[11px] font-medium text-[#555555] mb-1">
-              Message
+              {t.modals.messageLabel}
             </label>
             <textarea
               id="contact-message"
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Write your message for Kaweesa Children’s Ministries..."
+              placeholder={t.modals.messagePlaceholder}
               className="w-full rounded-xl border border-[#E5E5E5] p-3.5 text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
             />
           </div>
@@ -803,7 +817,7 @@ export function ContactModal({
             type="submit"
             className="mt-4 w-full min-h-[46px] inline-flex items-center justify-center rounded-full bg-[#0D0D0D] px-6 py-3 text-sm font-medium text-white hover:bg-[#262626] transition-colors cursor-pointer"
           >
-            Send Message
+            {t.modals.sendMessage}
           </button>
         </form>
       )}

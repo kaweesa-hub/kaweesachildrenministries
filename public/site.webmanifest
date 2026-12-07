@@ -1,0 +1,16 @@
+{
+  "name": "Kaweesa Children’s Ministries",
+  "short_name": "Kaweesa Ministries",
+  "description": "Faith-based children’s charity in Wakiso District, Uganda caring for vulnerable children, orphans, street children, elderly mothers, and people with disabilities.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/assets/kcm-logo-transparent.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

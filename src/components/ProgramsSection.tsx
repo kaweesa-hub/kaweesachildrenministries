@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { PROGRAMS, type ProgramItem } from '../data/siteContent';
 import { SafeImage } from './SafeImage';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ProgramsSectionProps {
   onSelectProgram: (program: ProgramItem) => void;
@@ -8,9 +9,11 @@ interface ProgramsSectionProps {
 
 function ProgramCard({
   program,
+  learnMoreLabel,
   onSelect,
 }: {
   program: ProgramItem;
+  learnMoreLabel: string;
   onSelect: (program: ProgramItem) => void;
 }) {
   return (
@@ -24,7 +27,7 @@ function ProgramCard({
       }}
       tabIndex={0}
       role="button"
-      aria-label={`View ${program.title} program details`}
+      aria-label={program.title}
       className="group relative h-[360px] sm:h-[410px] lg:h-[445px] w-full overflow-hidden rounded-[22px] bg-[#1E1E1E] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111]"
     >
       <SafeImage
@@ -66,7 +69,7 @@ function ProgramCard({
 
           {program.showLearnMore && (
             <div className="mt-4 inline-flex items-center gap-2 text-[12px] font-medium text-white group-hover:gap-2.5 transition-all">
-              <span>Learn More</span>
+              <span>{learnMoreLabel}</span>
               <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white text-[#111111]">
                 <ArrowRight className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
               </span>
@@ -79,8 +82,24 @@ function ProgramCard({
 }
 
 export function ProgramsSection({ onSelectProgram }: ProgramsSectionProps) {
-  const row1 = PROGRAMS.filter((p) => p.row === 1);
-  const row2 = PROGRAMS.filter((p) => p.row === 2);
+  const { t } = useLanguage();
+
+  const localizedPrograms = PROGRAMS.map((p) => {
+    const loc = t.programs.items[p.id];
+    if (!loc) return p;
+    return {
+      ...p,
+      title: loc.title,
+      titleLines: loc.titleLines,
+      description: loc.description,
+      fullDescription: loc.fullDescription,
+      highlights: loc.highlights,
+      focusArea: loc.focusArea,
+    };
+  });
+
+  const row1 = localizedPrograms.filter((p) => p.row === 1);
+  const row2 = localizedPrograms.filter((p) => p.row === 2);
 
   return (
     <section
@@ -91,37 +110,37 @@ export function ProgramsSection({ onSelectProgram }: ProgramsSectionProps) {
         {/* Centered Header */}
         <div className="flex flex-col items-center text-center">
           <span className="inline-block -rotate-[2.5deg] rounded-full bg-[#F3FF8A] px-3.5 py-1.5 font-display text-[11px] sm:text-[12px] font-semibold text-[#111111] tracking-[-0.01em] mb-4">
-            Our Programs
+            {t.programs.badge}
           </span>
 
           <h2 className="font-display text-[#111111] font-medium tracking-[-0.028em] leading-[1.12] text-[30px] sm:text-[40px] lg:text-[46px] [text-wrap:balance]">
-            Our Programs &amp; Community Work
+            {t.programs.heading}
           </h2>
 
           <p className="mt-3.5 text-[#4A4A4A] text-[13px] sm:text-[14px] leading-[1.6] max-w-[470px]">
-            We turn Christian compassion into daily action across Wakiso District—supporting
-            vulnerable children, orphans, street youth, elderly mothers, and people with
-            disabilities.
+            {t.programs.subtitle}
           </p>
         </div>
 
-        {/* Row 1: Wide (Education Support) + Narrow (Nutrition) + Narrow (Safe Housing) */}
+        {/* Row 1 */}
         <div className="mt-11 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.82fr_1fr_1fr] gap-5">
           {row1.map((program) => (
             <ProgramCard
               key={program.id}
               program={program}
+              learnMoreLabel={t.programs.learnMore}
               onSelect={onSelectProgram}
             />
           ))}
         </div>
 
-        {/* Row 2: Narrow (Healthcare Access) + Wide (Creative Arts) + Narrow (Dance) */}
+        {/* Row 2 */}
         <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1.82fr_1fr] gap-5">
           {row2.map((program) => (
             <ProgramCard
               key={program.id}
               program={program}
+              learnMoreLabel={t.programs.learnMore}
               onSelect={onSelectProgram}
             />
           ))}

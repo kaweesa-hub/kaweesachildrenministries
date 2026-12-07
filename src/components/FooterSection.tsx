@@ -6,6 +6,7 @@ import {
   MINISTRY_CONTACT,
   MINISTRY_LOGO,
 } from '../data/siteContent';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface FooterSectionProps {
   onDonateClick: (defaultProgram?: string) => void;
@@ -68,6 +69,7 @@ export function FooterSection({
   onContactClick,
   onInfoLinkClick,
 }: FooterSectionProps) {
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'error' | 'success'>('idle');
   const [message, setMessage] = useState('');
@@ -77,11 +79,11 @@ export function FooterSection({
     const trimmed = email.trim();
     if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setStatus('error');
-      setMessage('Please enter a valid email address.');
+      setMessage(t.footer.emailError);
       return;
     }
     setStatus('success');
-    setMessage('Thank you for joining Kaweesa Children’s Ministries updates.');
+    setMessage(t.footer.emailSuccess);
     setEmail('');
   };
 
@@ -134,14 +136,14 @@ export function FooterSection({
               </div>
 
               <h2 className="font-display text-[19px] sm:text-[21px] font-medium leading-[1.35] tracking-[-0.02em] text-[#141414] max-w-[340px]">
-                Sharing God’s Love in {MINISTRY_CONTACT.location}.
+                {t.footer.taglinePrefix} {MINISTRY_CONTACT.location}.
               </h2>
 
               <div className="mt-5 space-y-2 text-[12.5px] text-[#221D2D]">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#3B3150] shrink-0" aria-hidden="true" />
                   <span>
-                    Founded by {MINISTRY_CONTACT.founder} · {MINISTRY_CONTACT.location}
+                    {t.footer.foundedByPrefix} {MINISTRY_CONTACT.founder} · {MINISTRY_CONTACT.location}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -154,7 +156,7 @@ export function FooterSection({
                   </a>
                 </div>
                 <div className="text-[11.5px] text-[#43395A] tabular-nums pt-0.5">
-                  URSB Reg. No. 80034726846345 · Incorporated 14 Dec 2023
+                  {t.footer.incorporatedNote}
                 </div>
                 <div className="pt-1.5 space-y-1 text-[12px] text-[#1B1724]">
                   <div>
@@ -181,16 +183,17 @@ export function FooterSection({
                   onClick={onContactClick}
                   className="text-[12px] font-semibold text-[#141414] underline underline-offset-4 hover:opacity-75 transition-opacity cursor-pointer"
                 >
-                  Send us a message or prayer request
+                  {t.footer.sendMessage}
                 </button>
               </div>
             </div>
 
             <div className="mt-8 sm:mt-10">
-              <div className="text-[11px] font-medium text-[#5A5070]">Stay in touch</div>
+              <div className="text-[11px] font-medium text-[#5A5070]">
+                {t.footer.stayInTouch}
+              </div>
               <p className="mt-1.5 text-[12.5px] sm:text-[13px] leading-[1.55] text-[#1F1B29] max-w-[310px]">
-                Subscribe for prayer updates, verified ministry news, and ways to support
-                children in Wakiso District.
+                {t.footer.newsletterDesc}
               </p>
 
               <form
@@ -199,7 +202,7 @@ export function FooterSection({
                 className="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-[350px]"
               >
                 <label htmlFor="kcm-newsletter-email" className="sr-only">
-                  Your E-mail
+                  {t.footer.emailPlaceholder}
                 </label>
                 <input
                   id="kcm-newsletter-email"
@@ -209,14 +212,14 @@ export function FooterSection({
                     setEmail(e.target.value);
                     if (status !== 'idle') setStatus('idle');
                   }}
-                  placeholder="Your E-mail"
+                  placeholder={t.footer.emailPlaceholder}
                   className="flex-1 min-h-[42px] rounded-[8px] bg-white px-3.5 py-2.5 text-[12.5px] text-[#111111] placeholder:text-neutral-400 border border-black/10 focus:outline-none focus:ring-2 focus:ring-[#111111]/30"
                 />
                 <button
                   type="submit"
                   className="min-h-[42px] rounded-[8px] bg-[#0D0D0D] px-5 py-2.5 text-[12px] font-medium text-white hover:bg-[#262626] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0D0D0D]"
                 >
-                  Subscribe
+                  {t.footer.subscribe}
                 </button>
               </form>
 
@@ -237,12 +240,12 @@ export function FooterSection({
             </div>
           </div>
 
-          {/* Right Columns: 4 Link Lists (All 8 Pages + Urgent Needs + Social Media) */}
+          {/* Right Columns: 4 Link Lists */}
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8 lg:pl-8">
             {FOOTER_COLUMNS.map((col, colIdx) => (
               <div key={`${col.heading}-${colIdx}`}>
                 <h3 className="text-[11px] font-medium text-[#6B6084] mb-4">
-                  {col.heading}
+                  {t.footer.columns[colIdx] || col.heading}
                 </h3>
                 <ul className="space-y-2.5">
                   {col.links.map((link) => (
@@ -255,7 +258,7 @@ export function FooterSection({
                         }}
                         className="text-[12px] font-medium text-[#1B1724] hover:text-black hover:underline underline-offset-4 transition-colors"
                       >
-                        {link.label}
+                        {t.footer.links[link.label] || link.label}
                       </a>
                     </li>
                   ))}
@@ -267,7 +270,7 @@ export function FooterSection({
       </div>
 
       {/* Giant Bold Typography Strip + Centered Tilted Lime-Yellow Donate Pill */}
-      <div className="relative w-full py-4 sm:py-6 select-none overflow-hidden">
+      <div className="relative w-full py-4 sm:py-6 select-none overflow-hidden" dir="ltr">
         <div className="flex w-max animate-carely-marquee items-center">
           {[0, 1].map((dup) => (
             <div
@@ -276,9 +279,9 @@ export function FooterSection({
               className="flex items-center whitespace-nowrap font-display font-extrabold tracking-[-0.04em] leading-none text-[#080808] text-[60px] sm:text-[96px] md:text-[122px] lg:text-[148px]"
             >
               <HaloRibbonEmblem />
-              <span>SHARING GOD’S LOVE</span>
+              <span>{t.footer.marqueePart1}</span>
               <HouseEmblem />
-              <span>ONE CHILD AT A TIME</span>
+              <span>{t.footer.marqueePart2}</span>
             </div>
           ))}
         </div>
@@ -291,7 +294,7 @@ export function FooterSection({
             className="pointer-events-auto inline-flex items-center gap-2 rotate-[11deg] hover:rotate-[6deg] hover:scale-105 active:scale-95 transition-all duration-200 rounded-full bg-[#F3FF8A] px-5 sm:px-6 py-2.5 sm:py-3 shadow-[0_8px_24px_rgba(0,0,0,0.22)] font-display text-[12px] sm:text-[13px] font-semibold text-[#111111] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
           >
             <Heart className="w-3.5 h-3.5 fill-[#111111] text-[#111111]" aria-hidden="true" />
-            Donate Now
+            {t.footer.donateCta}
           </button>
         </div>
       </div>
@@ -305,16 +308,20 @@ export function FooterSection({
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
-            {['Privacy Policy', 'Donor Accountability', 'Contact Us'].map((item) => (
+            {[
+              { id: 'Privacy Policy', label: t.footer.privacy },
+              { id: 'Donor Accountability', label: t.footer.accountability },
+              { id: 'Contact Us', label: t.footer.contact },
+            ].map((item) => (
               <button
-                key={item}
+                key={item.id}
                 type="button"
                 onClick={() =>
-                  item === 'Contact Us' ? onContactClick() : onInfoLinkClick(item)
+                  item.id === 'Contact Us' ? onContactClick() : onInfoLinkClick(item.id)
                 }
                 className="hover:text-[#111111] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-sm"
               >
-                {item}
+                {item.label}
               </button>
             ))}
           </div>
