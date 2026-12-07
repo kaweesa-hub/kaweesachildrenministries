@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-carely-lavender: #C7BAE3;
+  --color-carely-purple: #A899F4;
+  --color-carely-go: #ADA3ED;
+  --color-carely-pink: #F9D3EB;
+  --color-carely-lime: #F3FF8A;
+  --color-carely-mint: #73EEC7;
+  --color-carely-green: #55A583;
+  --color-carely-surface: #F7F7F7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #111111;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth subtle marquee for the giant footer banner */
+@keyframes carely-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-carely-marquee {
+  animation: carely-marquee 34s linear infinite;
+}
+
+.animate-carely-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-carely-marquee {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars on horizontal stories track */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

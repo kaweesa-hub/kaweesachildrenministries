@@ -1,0 +1,6 @@
+{
+  "name": "CarelyGo — Empowering Children Through Love & Action",
+  "description": "CarelyGo is a global nonprofit empowering children through education, nutrition, safe housing, healthcare, creative arts, and community-driven programs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
