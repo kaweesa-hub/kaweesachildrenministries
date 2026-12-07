@@ -1,6 +1,11 @@
 import { useEffect } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LANGUAGES, type LanguageCode } from '../i18n/translations';
+import { getRouteByPath } from '../data/seoRoutes';
+
+interface SeoHeadProps {
+  currentPath: string;
+}
 
 const LOCALE_MAP: Record<LanguageCode, string> = {
   en: 'en_UG',
@@ -71,17 +76,24 @@ function upsertLink(rel: string, href: string, extra?: Record<string, string>) {
   el.setAttribute('href', href);
 }
 
-export function SeoHead() {
+export function SeoHead({ currentPath }: SeoHeadProps) {
   const { language } = useLanguage();
 
   useEffect(() => {
     const origin = window.location.origin;
-    const canonicalUrl = `${origin}${window.location.pathname}`;
+    const rootUrl = `${origin}/`;
+    const route = getRouteByPath(currentPath);
+    const canonicalUrl = route.path === '/' ? rootUrl : `${origin}${route.path}`;
     const absoluteOgImage = `${origin}/assets/og-share-card.jpg`;
     const absoluteLogo = `${origin}/assets/kcm-logo-transparent.png`;
 
-    const title = SEO_TITLES[language] || SEO_TITLES.en;
-    const description = SEO_DESCRIPTIONS[language] || SEO_DESCRIPTIONS.en;
+    const isHome = route.path === '/';
+    const title = isHome
+      ? SEO_TITLES[language] || SEO_TITLES.en
+      : route.title;
+    const description = isHome
+      ? SEO_DESCRIPTIONS[language] || SEO_DESCRIPTIONS.en
+      : route.description;
     const locale = LOCALE_MAP[language] || 'en_UG';
 
     document.title = title;
@@ -96,25 +108,57 @@ export function SeoHead() {
     upsertMeta('name', 'twitter:description', description);
     upsertMeta('name', 'twitter:image', absoluteOgImage);
 
-    // Canonical URL + Multilingual hreflang alternates
+    // Self-referencing canonical URL + Multilingual hreflang alternates
     upsertLink('canonical', canonicalUrl);
     upsertLink('alternate', canonicalUrl, { hreflang: 'x-default' });
     for (const lang of LANGUAGES) {
       upsertLink('alternate', canonicalUrl, { hreflang: lang.code });
     }
 
-    // Hydrate JSON-LD with absolute origin URLs so crawlers resolve @id, url, logo & image cleanly
+    // Update or remove BreadcrumbList JSON-LD for sub-pages
+    let breadcrumbEl = document.getElementById('kcm-breadcrumb-ld') as HTMLScriptElement | null;
+    if (!isHome) {
+      if (!breadcrumbEl) {
+        breadcrumbEl = document.createElement('script');
+        breadcrumbEl.id = 'kcm-breadcrumb-ld';
+        breadcrumbEl.type = 'application/ld+json';
+        document.head.appendChild(breadcrumbEl);
+      }
+      breadcrumbEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: rootUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: route.breadcrumbName,
+            item: canonicalUrl,
+          },
+        ],
+      });
+    } else if (breadcrumbEl) {
+      breadcrumbEl.remove();
+    }
+
+    // Hydrate root Organization/WebSite JSON-LD with absolute origin URLs
     const ldEl = document.getElementById('kcm-structured-data');
     if (ldEl && ldEl.textContent) {
       try {
         const parsed = JSON.parse(ldEl.textContent);
         if (Array.isArray(parsed['@graph'])) {
           parsed['@graph'] = parsed['@graph'].map((node: Record<string, unknown>) => {
-            if (node['@id'] === '#organization' || node['@id'] === `${canonicalUrl}#organization`) {
+            const id = typeof node['@id'] === 'string' ? node['@id'] : '';
+            if (id === '#organization' || id.endsWith('#organization')) {
               return {
                 ...node,
-                '@id': `${canonicalUrl}#organization`,
-                url: canonicalUrl,
+                '@id': `${rootUrl}#organization`,
+                url: rootUrl,
                 logo: {
                   '@type': 'ImageObject',
                   url: absoluteLogo,
@@ -122,26 +166,26 @@ export function SeoHead() {
                 image: absoluteOgImage,
               };
             }
-            if (node['@id'] === '#website' || node['@id'] === `${canonicalUrl}#website`) {
+            if (id === '#website' || id.endsWith('#website')) {
               return {
                 ...node,
-                '@id': `${canonicalUrl}#website`,
-                url: canonicalUrl,
-                publisher: { '@id': `${canonicalUrl}#organization` },
+                '@id': `${rootUrl}#website`,
+                url: rootUrl,
+                publisher: { '@id': `${rootUrl}#organization` },
               };
             }
-            if (node['@id'] === '#programs' || node['@id'] === `${canonicalUrl}#programs`) {
+            if (id === '#programs' || id.endsWith('#programs')) {
               return {
                 ...node,
-                '@id': `${canonicalUrl}#programs`,
-                url: `${canonicalUrl}#our-programs`,
+                '@id': `${origin}/programs#programs`,
+                url: `${origin}/programs`,
               };
             }
-            if (node['@id'] === '#faq' || node['@id'] === `${canonicalUrl}#faq`) {
+            if (id === '#faq' || id.endsWith('#faq')) {
               return {
                 ...node,
-                '@id': `${canonicalUrl}#faq`,
-                url: `${canonicalUrl}#faq`,
+                '@id': `${origin}/faq#faq`,
+                url: `${origin}/faq`,
               };
             }
             return node;
@@ -152,7 +196,7 @@ export function SeoHead() {
         // Preserve static JSON-LD if parsing fails
       }
     }
-  }, [language]);
+  }, [language, currentPath]);
 
   return null;
 }

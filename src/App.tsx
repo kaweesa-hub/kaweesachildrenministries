@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { HeroSection } from './components/HeroSection';
 import { WhoAreWeSection } from './components/WhoAreWeSection';
 import { ProgramsSection } from './components/ProgramsSection';
@@ -22,10 +22,14 @@ import {
   InfoModal,
 } from './components/SiteModals';
 import type { ProgramItem, StoryItem } from './data/siteContent';
+import { getRouteByPath, normalizePathname } from './data/seoRoutes';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { SeoHead } from './components/SeoHead';
 
 export default function App() {
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    normalizePathname(window.location.pathname),
+  );
   const [donateOpen, setDonateOpen] = useState(false);
   const [donateProgram, setDonateProgram] = useState<string | undefined>(undefined);
   const [contactOpen, setContactOpen] = useState(false);
@@ -34,6 +38,53 @@ export default function App() {
   const [selectedStory, setSelectedStory] = useState<StoryItem | null>(null);
   const [infoTopic, setInfoTopic] = useState<string | null>(null);
 
+  const scrollToRouteSection = useCallback((path: string, behavior: ScrollBehavior = 'smooth') => {
+    const route = getRouteByPath(path);
+    if (route.path === '/') {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+    const target = document.getElementById(route.sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior });
+    }
+  }, []);
+
+  const navigateToPath = useCallback(
+    (path: string) => {
+      const normalized = normalizePathname(path);
+      if (normalizePathname(window.location.pathname) !== normalized) {
+        window.history.pushState({}, '', normalized);
+      }
+      setCurrentPath(normalized);
+      scrollToRouteSection(normalized, 'smooth');
+    },
+    [scrollToRouteSection],
+  );
+
+  // When a visitor lands directly on a clean URL like /programs or /projects-2027,
+  // scroll directly to that section after initial paint.
+  useEffect(() => {
+    const initialPath = normalizePathname(window.location.pathname);
+    if (initialPath !== '/') {
+      const timer = window.setTimeout(() => {
+        scrollToRouteSection(initialPath, 'smooth');
+      }, 120);
+      return () => window.clearTimeout(timer);
+    }
+  }, [scrollToRouteSection]);
+
+  // Keep section position and SEO metadata synced on browser Back/Forward
+  useEffect(() => {
+    const handlePopState = () => {
+      const nextPath = normalizePathname(window.location.pathname);
+      setCurrentPath(nextPath);
+      scrollToRouteSection(nextPath, 'smooth');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [scrollToRouteSection]);
+
   const openDonate = (programTitle?: string) => {
     setDonateProgram(programTitle);
     setDonateOpen(true);
@@ -41,12 +92,13 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <SeoHead />
+      <SeoHead currentPath={currentPath} />
       <div className="min-h-screen w-full bg-white text-[#111111] overflow-x-clip">
         <main>
         <HeroSection
           onDonateClick={openDonate}
           onContactClick={() => setContactOpen(true)}
+          onNavigatePath={navigateToPath}
         />
         <WhoAreWeSection
           onLearnAboutClick={() => setInfoTopic('Our Mission')}
@@ -77,6 +129,7 @@ export default function App() {
         onDonateClick={openDonate}
         onContactClick={() => setContactOpen(true)}
         onInfoLinkClick={(label) => setInfoTopic(label)}
+        onNavigatePath={navigateToPath}
       />
 
       <DonateModal

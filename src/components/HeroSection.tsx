@@ -8,24 +8,33 @@ import { useLanguage } from '../i18n/LanguageContext';
 interface HeroSectionProps {
   onDonateClick: (defaultProgram?: string) => void;
   onContactClick: () => void;
+  onNavigatePath: (path: string) => void;
 }
 
-export function HeroSection({ onDonateClick, onContactClick }: HeroSectionProps) {
+export function HeroSection({
+  onDonateClick,
+  onContactClick,
+  onNavigatePath,
+}: HeroSectionProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t } = useLanguage();
 
   const navLinks = [
-    { label: t.nav.home, href: '#home' },
-    { label: t.nav.about, href: '#about-us' },
-    { label: t.nav.mission, href: '#our-mission' },
-    { label: t.nav.programs, href: '#our-programs' },
-    { label: t.nav.impact, href: '#our-impact' },
-    { label: t.nav.stories, href: '#stories-of-hope' },
+    { label: t.nav.home, href: '/' },
+    { label: t.nav.about, href: '/about' },
+    { label: t.nav.mission, href: '/mission' },
+    { label: t.nav.programs, href: '/programs' },
+    { label: t.nav.impact, href: '/impact' },
+    { label: t.nav.stories, href: '/stories' },
     { label: t.nav.contact, href: '#contact-us' },
   ];
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
+    if (href.startsWith('/')) {
+      onNavigatePath(href);
+      return;
+    }
     if (href === '#contact-us') {
       const el = document.querySelector(href);
       if (el) {
@@ -76,10 +85,10 @@ export function HeroSection({ onDonateClick, onContactClick }: HeroSectionProps)
         <div className="flex items-center justify-between gap-3">
           {/* Transparent Ministry Logo */}
           <a
-            href="#home"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
-              handleNavClick('#home');
+              handleNavClick('/');
             }}
             className="inline-flex items-center shrink-0 py-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
             aria-label="Kaweesa Children's Ministries Home"
@@ -211,10 +220,10 @@ export function HeroSection({ onDonateClick, onContactClick }: HeroSectionProps)
             </button>
 
             <a
-              href="#our-programs"
+              href="/programs"
               onClick={(e) => {
                 e.preventDefault();
-                handleNavClick('#our-programs');
+                handleNavClick('/programs');
               }}
               className="inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 min-h-[44px] text-[13px] font-medium text-[#111111] hover:bg-neutral-100 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >

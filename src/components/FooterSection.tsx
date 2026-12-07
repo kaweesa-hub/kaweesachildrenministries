@@ -12,6 +12,7 @@ interface FooterSectionProps {
   onDonateClick: (defaultProgram?: string) => void;
   onContactClick: () => void;
   onInfoLinkClick: (title: string) => void;
+  onNavigatePath: (path: string) => void;
 }
 
 function HouseEmblem() {
@@ -68,6 +69,7 @@ export function FooterSection({
   onDonateClick,
   onContactClick,
   onInfoLinkClick,
+  onNavigatePath,
 }: FooterSectionProps) {
   const { t } = useLanguage();
   const [email, setEmail] = useState('');
@@ -96,22 +98,9 @@ export function FooterSection({
       onContactClick();
       return;
     }
-    if (
-      href === '#home' ||
-      href === '#about-us' ||
-      href === '#our-mission' ||
-      href === '#our-programs' ||
-      href === '#projects-2027' ||
-      href === '#our-impact' ||
-      href === '#transparency' ||
-      href === '#stories-of-hope' ||
-      href === '#urgent-needs'
-    ) {
-      const target = document.querySelector(href);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+    if (href.startsWith('/')) {
+      onNavigatePath(href);
+      return;
     }
     onInfoLinkClick(label);
   };

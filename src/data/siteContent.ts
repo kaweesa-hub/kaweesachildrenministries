@@ -514,28 +514,29 @@ export const FOOTER_COLUMNS = [
   {
     heading: 'Pages',
     links: [
-      { label: 'Home', href: '#home' },
-      { label: 'About Us', href: '#about-us' },
-      { label: 'Our Mission', href: '#our-mission' },
-      { label: 'Our Programs', href: '#our-programs' },
+      { label: 'Home', href: '/' },
+      { label: 'About Us', href: '/about' },
+      { label: 'Our Mission', href: '/mission' },
+      { label: 'Our Programs', href: '/programs' },
     ],
   },
   {
     heading: 'Ministry',
     links: [
-      { label: '2027 Projects', href: '#projects-2027' },
-      { label: 'Our Impact', href: '#our-impact' },
-      { label: 'Transparency & URSB', href: '#transparency' },
-      { label: 'Stories of Hope', href: '#stories-of-hope' },
+      { label: '2027 Projects', href: '/projects-2027' },
+      { label: 'Our Impact', href: '/impact' },
+      { label: 'Transparency & URSB', href: '/transparency' },
+      { label: 'Stories of Hope', href: '/stories' },
+      { label: 'FAQs', href: '/faq' },
     ],
   },
   {
     heading: 'Urgent Needs',
     links: [
-      { label: 'Food Support', href: '#urgent-needs' },
-      { label: 'Medicine & Care', href: '#urgent-needs' },
-      { label: 'Education', href: '#urgent-needs' },
-      { label: 'Safe Shelter', href: '#urgent-needs' },
+      { label: 'Food Support', href: '/urgent-needs' },
+      { label: 'Medicine & Care', href: '/urgent-needs' },
+      { label: 'Education', href: '/urgent-needs' },
+      { label: 'Safe Shelter', href: '/urgent-needs' },
     ],
   },
   {
