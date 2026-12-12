@@ -83,7 +83,8 @@ export function SeoHead({ currentPath }: SeoHeadProps) {
     const origin = window.location.origin;
     const rootUrl = `${origin}/`;
     const route = getRouteByPath(currentPath);
-    const canonicalUrl = route.path === '/' ? rootUrl : `${origin}${route.path}`;
+    const baseUrl = route.path === '/' ? rootUrl : `${origin}${route.path}`;
+    const canonicalUrl = language === 'en' ? baseUrl : `${baseUrl}?lang=${language}`;
     const absoluteOgImage = `${origin}/assets/og-share-card.jpg`;
     const absoluteLogo = `${origin}/assets/kcm-logo-transparent.png`;
 
@@ -108,11 +109,12 @@ export function SeoHead({ currentPath }: SeoHeadProps) {
     upsertMeta('name', 'twitter:description', description);
     upsertMeta('name', 'twitter:image', absoluteOgImage);
 
-    // Self-referencing canonical URL + Multilingual hreflang alternates
+    // Self-referencing canonical URL + distinct crawlable multilingual hreflang URLs
     upsertLink('canonical', canonicalUrl);
-    upsertLink('alternate', canonicalUrl, { hreflang: 'x-default' });
+    upsertLink('alternate', baseUrl, { hreflang: 'x-default' });
     for (const lang of LANGUAGES) {
-      upsertLink('alternate', canonicalUrl, { hreflang: lang.code });
+      const langHref = lang.code === 'en' ? baseUrl : `${baseUrl}?lang=${lang.code}`;
+      upsertLink('alternate', langHref, { hreflang: lang.code });
     }
 
     // Update or remove BreadcrumbList JSON-LD for sub-pages

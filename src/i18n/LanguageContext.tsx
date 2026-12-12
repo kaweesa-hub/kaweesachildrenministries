@@ -189,10 +189,41 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+function readUrlLanguage(): LanguageCode | null {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang');
+    if (isValidLang(paramLang)) return paramLang;
+  } catch {
+    // Ignore URL parsing issues
+  }
+  return null;
+}
+
+function syncUrlLanguage(next: LanguageCode) {
+  try {
+    const url = new URL(window.location.href);
+    if (next === 'en') {
+      url.searchParams.delete('lang');
+    } else {
+      url.searchParams.set('lang', next);
+    }
+    const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState({}, '', nextUrl);
+    }
+  } catch {
+    // Ignore history restrictions
+  }
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const detected = useMemo(() => detectVisitorLocalLanguage(), []);
 
   const [localLanguage, setLocalLanguage] = useState<NonEnglishLanguage>(() => {
+    const urlLang = readUrlLanguage();
+    if (urlLang && isNonEnglish(urlLang)) return urlLang;
     try {
       const savedLocal = localStorage.getItem(STORAGE_LOCAL_KEY);
       if (isNonEnglish(savedLocal)) return savedLocal;
@@ -203,6 +234,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   });
 
   const [language, setLanguageState] = useState<LanguageCode>(() => {
+    const urlLang = readUrlLanguage();
+    if (urlLang) return urlLang;
     try {
       const saved = localStorage.getItem(STORAGE_LANG_KEY);
       if (isValidLang(saved)) return saved;
@@ -214,6 +247,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const setLanguage = (next: LanguageCode) => {
     setLanguageState(next);
+    syncUrlLanguage(next);
     if (next !== 'en') {
       setLocalLanguage(next);
       try {
@@ -232,6 +266,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const selectLocalLanguage = (nextLocal: NonEnglishLanguage) => {
     setLocalLanguage(nextLocal);
     setLanguageState(nextLocal);
+    syncUrlLanguage(nextLocal);
     try {
       localStorage.setItem(STORAGE_LOCAL_KEY, nextLocal);
       localStorage.setItem(STORAGE_LANG_KEY, nextLocal);
@@ -243,6 +278,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const toggleEnglishLocal = () => {
     const next: LanguageCode = language === 'en' ? localLanguage : 'en';
     setLanguageState(next);
+    syncUrlLanguage(next);
     try {
       localStorage.setItem(STORAGE_LANG_KEY, next);
     } catch {
@@ -258,6 +294,20 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language;
     document.documentElement.dir = currentOption.dir || 'ltr';
   }, [language, currentOption.dir]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const urlLang = readUrlLanguage();
+      if (urlLang) {
+        setLanguageState(urlLang);
+        if (isNonEnglish(urlLang)) setLocalLanguage(urlLang);
+      } else {
+        setLanguageState('en');
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const value = useMemo<LanguageContextValue>(
     () => ({

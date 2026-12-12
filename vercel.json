@@ -1,9 +1,37 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!assets/|google4e2e66bbf6dc2d08\\.html|robots\\.txt|sitemap\\.xml|site\\.webmanifest).*)",
+      "source": "/((?!assets/|google4e2e66bbf6dc2d08\\.html|robots\\.txt|sitemap\\.xml|site\\.webmanifest|kcm-indexnow-key\\.txt).*)",
       "destination": "/index.html"
     }
   ]

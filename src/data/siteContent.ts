@@ -63,7 +63,7 @@ export interface Project2027Item {
   iconType: 'mothers' | 'elderly' | 'street' | 'disabled';
 }
 
-export const HERO_IMAGE = '/assets/aistudio/image_5a5d40cd.png';
+export const HERO_IMAGE = '/assets/optimized/hero-wakiso-child.webp';
 export const MINISTRY_LOGO = '/assets/kcm-logo-transparent.png';
 
 export const REGISTRATION_INFO = {
@@ -74,7 +74,7 @@ export const REGISTRATION_INFO = {
   issuingAuthority: 'Uganda Registration Services Bureau (URSB)',
   statute: 'Section 18(3) of the Companies Act 2012, Republic of Uganda',
   registrarName: 'Katto Ambrose, Registrar of Companies',
-  certificateImage: '/assets/aistudio/image_d00bce6f.png',
+  certificateImage: '/assets/optimized/ursb-certificate-incorporation-80034726846345.webp',
 };
 
 export const MINISTRY_CONTACT = {
@@ -168,22 +168,22 @@ export const DONATION_CHANNELS = {
 
 export const WHO_ARE_WE_PHOTOS = [
   {
-    src: '/assets/aistudio/image_bb0d110c.png',
+    src: '/assets/optimized/about-humanity-in-action-frame.webp',
     alt: 'Children smiling together behind the red Kaweesa Children’s Ministries Humanity In Action frame in Wakiso District',
     tiltClass: 'rotate-[2.5deg]',
   },
   {
-    src: '/assets/aistudio/image_ccbc4f0c.png',
+    src: '/assets/optimized/about-child-school-books-supplies.webp',
     alt: 'Smiling child holding newly received school exercise books, pens, and essential hygiene supplies',
     tiltClass: '-rotate-[3deg]',
   },
   {
-    src: '/assets/aistudio/image_35a40e99.png',
+    src: '/assets/optimized/program-education-schooling-wakiso.webp',
     alt: 'Children gathered outdoors holding stacks of school notebooks, stationery, and care packages',
     tiltClass: 'rotate-[2.5deg]',
   },
   {
-    src: '/assets/aistudio/image_5a0164e8.png',
+    src: '/assets/optimized/about-girls-ministry-fellowship.webp',
     alt: 'Two joyful young girls smiling warmly together outdoors during ministry fellowship',
     tiltClass: '-rotate-[3deg]',
   },
@@ -203,7 +203,7 @@ export const PROGRAMS: ProgramItem[] = [
       'Ongoing mentorship from local Christian educators and caregivers',
     ],
     focusArea: 'Wakiso District, Uganda · Education Support',
-    image: '/assets/aistudio/image_35a40e99.png',
+    image: '/assets/optimized/program-education-schooling-wakiso.webp',
     imageAlt: 'Children in Wakiso District holding stacks of school exercise books, stationery, and care packages',
     imagePosition: 'object-[50%_28%]',
     featured: true,
@@ -223,7 +223,7 @@ export const PROGRAMS: ProgramItem[] = [
       'Clean water and practical household nutrition support',
     ],
     focusArea: 'Wakiso District, Uganda · Hunger Relief',
-    image: '/assets/aistudio/image_21d1d9a2.png',
+    image: '/assets/optimized/program-food-daily-meals-uganda.webp',
     imageAlt: 'Smiling young boy holding a boiled egg, bread, and a warm cup of porridge during a Food & Daily Meals outreach',
     featured: false,
     row: 1,
@@ -242,7 +242,7 @@ export const PROGRAMS: ProgramItem[] = [
       'Practical shelter improvements for elderly mothers raising orphans',
     ],
     focusArea: 'Wakiso District, Uganda · Safe Housing',
-    image: '/assets/aistudio/image_e51f4043.png',
+    image: '/assets/optimized/program-safe-shelter-wakiso.webp',
     imageAlt: 'Young child gently cradling a puppy outdoors in Wakiso District, Uganda',
     imagePosition: 'object-[50%_22%]',
     featured: false,
@@ -263,7 +263,7 @@ export const PROGRAMS: ProgramItem[] = [
       'Medical accompaniment for elderly mothers and people with disabilities',
     ],
     focusArea: 'Wakiso District, Uganda · Medical Relief',
-    image: '/assets/aistudio/IMG_2215_90dcb530.JPG',
+    image: '/assets/optimized/program-medicine-healthcare-wheelchair.webp',
     imageAlt: 'Elderly community member seated in a wheelchair wrapped in a warm blanket surrounded by caring ministry supporters outdoors in Wakiso District, Uganda',
     imagePosition: 'object-[50%_24%]',
     featured: false,
@@ -283,7 +283,7 @@ export const PROGRAMS: ProgramItem[] = [
       'Consistent prayerful encouragement and neighborly solidarity',
     ],
     focusArea: 'Wakiso District, Uganda · Vulnerable Care',
-    image: '/assets/aistudio/image_806e3a1e.png',
+    image: '/assets/optimized/program-elderly-mothers-care-uganda.webp',
     imageAlt: 'Portrait of an elderly mother in a blue floral Gomesi dress and glasses in Wakiso District, Uganda',
     imagePosition: 'object-[50%_26%]',
     featured: true,
@@ -303,7 +303,7 @@ export const PROGRAMS: ProgramItem[] = [
       'Prayerful community gatherings uniting children, caregivers, and neighbors',
     ],
     focusArea: 'Wakiso District, Uganda · Faith & Mentorship',
-    image: '/assets/aistudio/image_a0956356.png',
+    image: '/assets/optimized/program-faith-hope-wakiso.webp',
     imageAlt: 'Smiling young woman holding a handwritten HOPE sign during ministry outreach in Wakiso District, Uganda',
     imagePosition: 'object-[50%_26%]',
     featured: false,
@@ -326,7 +326,7 @@ export const STORIES: StoryItem[] = [
       'To protect children’s privacy and dignity, real personal stories and field photographs are published only after explicit caregiver consent and safeguarding review.',
     ],
     programSupported: 'Education & Schooling',
-    image: '/assets/aistudio/image_bd041633.png',
+    image: '/assets/optimized/story-orphaned-children-education.webp',
     imageAlt: 'Smiling young boy in a blue primary school shirt reading Education Is Light outdoors in Wakiso District',
     imagePosition: 'object-[50%_24%]',
     tall: true,
@@ -344,7 +344,7 @@ export const STORIES: StoryItem[] = [
       'Verified outreach updates are shared transparently with supporters while upholding strict child safeguarding standards.',
     ],
     programSupported: 'Safe Shelter',
-    image: '/assets/aistudio/image_4c1b5530.png',
+    image: '/assets/optimized/story-street-youth-warm-meals.webp',
     imageAlt: 'Young child sitting on the grass enjoying a warm plate of rice during a community meal outreach',
     imagePosition: 'object-[50%_26%]',
     tall: false,
@@ -362,7 +362,7 @@ export const STORIES: StoryItem[] = [
       'Supporters may contact our founder directly to learn about current household needs and verified outreach updates.',
     ],
     programSupported: 'Elderly Mothers & Disability Care',
-    image: '/assets/aistudio/image_294b6d47.png',
+    image: '/assets/optimized/story-elderly-mothers-warm-blankets.webp',
     imageAlt: 'Two young children holding newly received warm grey and pink blankets during a ministry care distribution',
     imagePosition: 'object-[50%_32%]',
     tall: true,
@@ -380,7 +380,7 @@ export const STORIES: StoryItem[] = [
       'Every life is made in the image of God and deserves dignity, safety, and compassionate support.',
     ],
     programSupported: 'Medicine & Healthcare',
-    image: '/assets/aistudio/image_c3eef1a6.png',
+    image: '/assets/optimized/story-disability-inclusive-care.webp',
     imageAlt: 'Young girl tenderly holding a baby sibling outdoors in Wakiso District, Uganda',
     imagePosition: 'object-[50%_20%]',
     tall: false,

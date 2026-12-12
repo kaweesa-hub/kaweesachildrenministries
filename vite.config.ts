@@ -90,6 +90,13 @@ export default defineConfig(() => {
                 `<link rel="canonical" href="${pageUrl}" />`,
               )
               .replace(
+                new RegExp(
+                  `(<link\\s+rel="alternate"\\s+hreflang="[^"]*"\\s+href=")${SITE_ORIGIN}/(\\?lang=[a-z]+)?("\\s*/>)`,
+                  'g',
+                ),
+                `$1${pageUrl}$2$3`,
+              )
+              .replace(
                 /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
                 `<meta property="og:url" content="${pageUrl}" />`,
               )

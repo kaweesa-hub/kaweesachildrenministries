@@ -54,8 +54,11 @@ export default function App() {
   const navigateToPath = useCallback(
     (path: string) => {
       const normalized = normalizePathname(path);
-      if (normalizePathname(window.location.pathname) !== normalized) {
-        window.history.pushState({}, '', normalized);
+      const search = window.location.search || '';
+      const targetUrl = `${normalized}${search}`;
+      const currentUrl = `${normalizePathname(window.location.pathname)}${search}`;
+      if (currentUrl !== targetUrl) {
+        window.history.pushState({}, '', targetUrl);
       }
       setCurrentPath(normalized);
       scrollToRouteSection(normalized, 'smooth');
