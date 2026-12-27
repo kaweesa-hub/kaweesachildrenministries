@@ -62,6 +62,16 @@ export const SEO_ROUTES: SeoRoute[] = [
     changefreq: 'weekly',
   },
   {
+    path: '/proposal-2027',
+    sectionId: 'proposal-2027',
+    breadcrumbName: '2027 Annual Proposal',
+    title: '2027 Annual Proposal (PDF) – Kaweesa Children’s Ministries',
+    description:
+      'View and download the original 11-page Kaweesa Children’s Ministries – 2027 Annual Organizational and Funding Proposal PDF for Wakiso District, Uganda.',
+    priority: '0.9',
+    changefreq: 'monthly',
+  },
+  {
     path: '/stories',
     sectionId: 'stories-of-hope',
     breadcrumbName: 'Stories of Hope',

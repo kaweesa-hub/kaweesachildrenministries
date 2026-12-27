@@ -66,6 +66,15 @@ export interface Project2027Item {
 export const HERO_IMAGE = '/assets/optimized/hero-wakiso-child.webp';
 export const MINISTRY_LOGO = '/assets/kcm-logo-transparent.png';
 
+export const PROPOSAL_2027_PDF = {
+  title: 'Kaweesa Children’s Ministries – 2027 Annual Organizational and Funding Proposal',
+  shortTitle: '2027 Annual Proposal',
+  url: '/assets/aistudio/Kaweesa_Childrens_Ministries_2027_Annual_Proposal_424525e3.pdf',
+  downloadFilename: 'Kaweesa-Childrens-Ministries-2027-Annual-Proposal.pdf',
+  pageCount: 11,
+  fiscalYear: 'Fiscal Year 2027',
+};
+
 export const REGISTRATION_INFO = {
   legalName: "KAWEESA CHILDREN'S MINISTRY LIMITED",
   entityType: 'Limited By Guarantee Without Share Capital',
@@ -595,6 +604,7 @@ export const FOOTER_COLUMNS = [
     heading: 'Ministry',
     links: [
       { label: '2027 Projects', href: '/projects-2027' },
+      { label: '2027 Annual Proposal', href: '/proposal-2027' },
       { label: 'Our Impact', href: '/impact' },
       { label: 'Transparency & URSB', href: '/transparency' },
       { label: 'Stories of Hope', href: '/stories' },

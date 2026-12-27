@@ -24,6 +24,7 @@ export function HeroSection({
     { label: t.nav.about, href: '/about' },
     { label: t.nav.mission, href: '/mission' },
     { label: t.nav.programs, href: '/programs' },
+    { label: '2027 Proposal', href: '/proposal-2027' },
     { label: t.nav.impact, href: '/impact' },
     { label: t.nav.stories, href: '/stories' },
     { label: t.nav.contact, href: '#contact-us' },

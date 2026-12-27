@@ -8,6 +8,7 @@ import { HeroSection } from './components/HeroSection';
 import { WhoAreWeSection } from './components/WhoAreWeSection';
 import { ProgramsSection } from './components/ProgramsSection';
 import { Projects2027Section } from './components/Projects2027Section';
+import { AnnualProposal2027Section } from './components/AnnualProposal2027Section';
 import { StoriesSection } from './components/StoriesSection';
 import { ImpactSection } from './components/ImpactSection';
 import { TransparencySection } from './components/TransparencySection';
@@ -113,6 +114,7 @@ export default function App() {
           onDonateClick={openDonate}
           onContactClick={() => setContactOpen(true)}
         />
+        <AnnualProposal2027Section />
         <StoriesSection onSelectStory={setSelectedStory} />
         <ImpactSection
           onDiscoverImpactClick={() => setInfoTopic('Verified Stewardship')}
