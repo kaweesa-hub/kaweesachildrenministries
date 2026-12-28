@@ -94,6 +94,7 @@ export const MINISTRY_CONTACT = {
   whatsappDisplay: '+256 772 477 774',
   whatsappNumber: '256772477774',
   hours: 'Monday – Saturday · 8:00 AM – 6:00 PM EAT',
+  googleBusinessProfileUrl: 'https://share.google/OM7VuLxJxibCSLFoP',
 };
 
 export interface WhatsAppTemplate {

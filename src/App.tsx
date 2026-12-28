@@ -13,6 +13,7 @@ import { StoriesSection } from './components/StoriesSection';
 import { ImpactSection } from './components/ImpactSection';
 import { TransparencySection } from './components/TransparencySection';
 import { PartnersSection } from './components/PartnersSection';
+import { FindUsOnGoogleSection } from './components/FindUsOnGoogleSection';
 import { FooterSection } from './components/FooterSection';
 import {
   DonateModal,
@@ -129,6 +130,7 @@ export default function App() {
           onDonateClick={openDonate}
           onContactClick={() => setContactOpen(true)}
         />
+        <FindUsOnGoogleSection />
       </main>
 
       <FooterSection
