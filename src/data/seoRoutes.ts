@@ -97,7 +97,7 @@ export const SEO_ROUTES: SeoRoute[] = [
     breadcrumbName: 'Transparency & URSB',
     title: 'Legal Registration & Transparency – URSB 80034726846345',
     description:
-      'Verify official Uganda URSB registration (No. 80034726846345) for KAWEESA CHILDREN\'S MINISTRY LIMITED, incorporated 14 December 2023 as a nonprofit.',
+      'Verify official Uganda URSB registration (No. 80034726846345) & view the certified 19-page Memorandum and Articles of Association PDF (14 Dec 2023).',
     priority: '0.8',
     changefreq: 'monthly',
   },

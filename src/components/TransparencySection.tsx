@@ -17,8 +17,11 @@ import {
   MessageSquareQuote,
   Heart,
   ChevronDown,
+  Eye,
+  Download,
 } from 'lucide-react';
 import {
+  MEMORANDUM_ARTICLES_PDF,
   MINISTRY_CONTACT,
   REGISTRATION_INFO,
   TRANSPARENCY_PILLARS,
@@ -29,6 +32,7 @@ interface TransparencySectionProps {
   onDonateClick: (defaultProgram?: string) => void;
   onContactClick: () => void;
   onViewCertificate: () => void;
+  onViewMemorandum: () => void;
 }
 
 function PillarIcon({ id }: { id: string }) {
@@ -57,6 +61,7 @@ export function TransparencySection({
   onDonateClick,
   onContactClick,
   onViewCertificate,
+  onViewMemorandum,
 }: TransparencySectionProps) {
   const { t } = useLanguage();
   const [copiedReg, setCopiedReg] = useState(false);
@@ -233,6 +238,82 @@ export function TransparencySection({
             </div>
           </div>
         </div>
+
+        {/* Official Governing Document Card (Memorandum and Articles of Association — 19-Page PDF) */}
+        <article
+          aria-labelledby="memorandum-document-title"
+          className="mt-6 sm:mt-8 rounded-[24px] border border-[#E5E5E5] bg-white p-6 sm:p-8 lg:p-9 shadow-[0_2px_12px_rgba(17,17,17,0.03)]"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
+            <div className="flex flex-col sm:flex-row items-start gap-5 min-w-0">
+              {/* Branded PDF Document Icon */}
+              <div
+                className="relative flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-[14px] border border-[#E6D6D6] bg-[#FDF6F6] text-[#B42318]"
+                aria-hidden="true"
+              >
+                <FileText className="w-6 h-6 stroke-[1.8]" />
+                <span className="mt-1 rounded bg-[#B42318] px-1.5 py-0.5 font-display text-[9px] font-bold tracking-[0.06em] text-white leading-none">
+                  PDF
+                </span>
+              </div>
+
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-[#145A40]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <FileCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Certified URSB Governing Document</span>
+                  </span>
+                  <span className="text-[#BDBDBD]" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="text-[#555555] font-medium tabular-nums">
+                    {MEMORANDUM_ARTICLES_PDF.pageCount} Pages · Certified{' '}
+                    {MEMORANDUM_ARTICLES_PDF.certifiedDate}
+                  </span>
+                </div>
+
+                <h3
+                  id="memorandum-document-title"
+                  className="mt-2 font-display text-[21px] sm:text-[24px] font-medium tracking-[-0.02em] text-[#111111] leading-[1.2]"
+                >
+                  {MEMORANDUM_ARTICLES_PDF.title}
+                </h3>
+
+                <p className="mt-2 text-[13.5px] sm:text-[14px] leading-[1.65] text-[#454545] max-w-[640px]">
+                  {MEMORANDUM_ARTICLES_PDF.description}
+                </p>
+
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[#5F5F5F]">
+                  <span>{REGISTRATION_INFO.legalName}</span>
+                  <span className="tabular-nums">
+                    Registrar: {MEMORANDUM_ARTICLES_PDF.registrarName}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons: View On-Site & Download PDF */}
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={onViewMemorandum}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0D0D0D] px-6 py-3 min-h-[44px] text-[12.5px] font-semibold text-white hover:bg-[#262626] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0D0D0D]"
+              >
+                <Eye className="w-4 h-4" aria-hidden="true" />
+                <span>View Document</span>
+              </button>
+
+              <a
+                href={MEMORANDUM_ARTICLES_PDF.url}
+                download={MEMORANDUM_ARTICLES_PDF.downloadFilename}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1A4331] bg-white px-6 py-3 min-h-[44px] text-[12.5px] font-semibold text-[#1A4331] hover:bg-[#1A4331] hover:text-white active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1A4331]"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+                <span>Download PDF</span>
+              </a>
+            </div>
+          </div>
+        </article>
 
         {/* 8 Core Transparency & Accountability Pillars */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#E6E6E6]">

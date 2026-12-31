@@ -23,6 +23,7 @@ import {
   ContactModal,
   InfoModal,
 } from './components/SiteModals';
+import { MemorandumPdfModal } from './components/MemorandumPdfModal';
 import type { ProgramItem, StoryItem } from './data/siteContent';
 import { getRouteByPath, normalizePathname } from './data/seoRoutes';
 import { LanguageProvider } from './i18n/LanguageContext';
@@ -37,6 +38,7 @@ export default function App() {
   const [donateProgram, setDonateProgram] = useState<string | undefined>(undefined);
   const [contactOpen, setContactOpen] = useState(false);
   const [certificateOpen, setCertificateOpen] = useState(false);
+  const [memorandumOpen, setMemorandumOpen] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState<ProgramItem | null>(null);
   const [selectedStory, setSelectedStory] = useState<StoryItem | null>(null);
   const [infoTopic, setInfoTopic] = useState<string | null>(null);
@@ -125,6 +127,7 @@ export default function App() {
           onDonateClick={openDonate}
           onContactClick={() => setContactOpen(true)}
           onViewCertificate={() => setCertificateOpen(true)}
+          onViewMemorandum={() => setMemorandumOpen(true)}
         />
         <PartnersSection
           onDonateClick={openDonate}
@@ -149,6 +152,11 @@ export default function App() {
       <CertificateModal
         open={certificateOpen}
         onClose={() => setCertificateOpen(false)}
+      />
+
+      <MemorandumPdfModal
+        open={memorandumOpen}
+        onClose={() => setMemorandumOpen(false)}
       />
 
       <ProgramModal

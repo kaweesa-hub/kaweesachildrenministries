@@ -86,6 +86,20 @@ export const REGISTRATION_INFO = {
   certificateImage: '/assets/optimized/ursb-certificate-incorporation-80034726846345.webp',
 };
 
+export const MEMORANDUM_ARTICLES_PDF = {
+  title: 'Memorandum and Articles of Association',
+  fullTitle: "Memorandum and Articles of Association — KAWEESA CHILDREN'S MINISTRY LIMITED",
+  description:
+    'Official Memorandum and Articles of Association of Kaweesa Children’s Ministry Limited, certified by the Uganda Registration Services Bureau (URSB) on 14 December 2023.',
+  url: '/assets/aistudio/Registration_documents_73ae4eb2.pdf',
+  downloadFilename:
+    'Kaweesa-Childrens-Ministry-Limited-Memorandum-and-Articles-of-Association.pdf',
+  pageCount: 19,
+  certifiedDate: '14 December 2023',
+  issuingAuthority: 'Uganda Registration Services Bureau (URSB)',
+  registrarName: 'Katto Ambrose, Registrar of Companies',
+};
+
 export const MINISTRY_CONTACT = {
   name: 'Kaweesa Children’s Ministries',
   founder: 'Kaweesa Medard',
